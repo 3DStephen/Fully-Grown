@@ -1,0 +1,49 @@
+{
+  "name": "fully-grown",
+  "author": "Stephen Phillips (https://github.com/3DStephen)",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "fetch-site": "tsx scripts/fetch-site-climate.ts",
+    "splat:add": "tsx scripts/splat/add.ts",
+    "splat:placeholders": "tsx scripts/splat/placeholders.ts",
+    "lab:generate": "tsx scripts/render-lab/generate.ts",
+    "lab:review": "tsx scripts/render-lab/review.ts"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@sparkjsdev/spark": "^2.4.0",
+    "clipper-lib": "^6.4.2",
+    "comlink": "^4.4.2",
+    "idb-keyval": "^6.3.0",
+    "immer": "^11.2.10",
+    "jszip": "^3.10.2",
+    "nanoid": "^6.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "suncalc": "^2.1.4",
+    "three": "^0.187.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "sharp": "^0.34.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.0"
+  }
+}

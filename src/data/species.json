@@ -1,0 +1,894 @@
+{
+  "schemaVersion": 1,
+  "notes": "Lengths in meters, temperatures in Celsius. Every species lists `estimates`: fields with no direct published number, set by judgment from the cited sources. See docs/plant-research.md for reasoning. Harvest windows are for San Diego (~5 mi inland, Sunset 24). trunkHeightM = 0.61 (2 ft) for all trees and grapes per owner; roses (~0.1 m) and lilac (~0.15 m) are shrubs with no trunk.",
+  "species": [
+    {
+      "id": "reed_avocado",
+      "displayName": "Reed Avocado",
+      "commonName": "Avocado",
+      "variety": "Reed",
+      "color": "#2F5D3A",
+      "icon": "avocado_round",
+      "matureHeightM": [
+        6.1,
+        9.14
+      ],
+      "matureSpreadM": [
+        4.57,
+        7.62
+      ],
+      "minMaintainableSpreadM": 1.83,
+      "defaultTargetSpreadM": 3.05,
+      "trunkHeightM": 0.61,
+      "chillHoursRequired": null,
+      "minTempToleranceC": -1.1,
+      "frostTender": true,
+      "warmthPreference": "neutral",
+      "sunRequirement": "full",
+      "minSunHoursPerDay": 6,
+      "idealSunHoursPerDay": 8,
+      "waterNeed": "high",
+      "deciduous": false,
+      "leafOffMonths": [],
+      "shadeDensityLeafOn": 0.9,
+      "shadeDensityLeafOff": 0.9,
+      "pollination": {
+        "selfFertile": "partial",
+        "avocadoFloweringType": "A",
+        "partnerBenefit": "recommended",
+        "partnerRule": "avocadoComplementaryType",
+        "maxPartnerDistanceM": 15.2
+      },
+      "harvestWindows": [
+        {
+          "startMonth": 6,
+          "endMonth": 10,
+          "peakMonths": [
+            8,
+            9
+          ]
+        }
+      ],
+      "habit": "Upright for an avocado; branches droop under fruit load.",
+      "estimates": [
+        "matureSpreadM",
+        "minMaintainableSpreadM",
+        "waterNeed",
+        "shadeDensityLeafOn",
+        "maxPartnerDistanceM",
+        "harvestWindows"
+      ],
+      "sources": [
+        {
+          "fields": [
+            "avocadoFloweringType",
+            "minTempToleranceC",
+            "harvestWindows"
+          ],
+          "title": "UC Master Gardeners - Avocado varieties (Reed: type A, 30 F, May-Nov)",
+          "url": "https://www.ucanr.edu/node/129809"
+        },
+        {
+          "fields": [
+            "matureHeightM",
+            "harvestWindows"
+          ],
+          "title": "Four Winds Growers - Reed Avocado (20-30 ft, ripens Aug-Nov)",
+          "url": "https://www.fourwindsgrowers.com/products/reed-avocado-tree"
+        },
+        {
+          "fields": [
+            "defaultTargetSpreadM",
+            "minMaintainableSpreadM",
+            "selfFertile",
+            "habit",
+            "harvestWindows"
+          ],
+          "title": "Greg Alder - The Reed avocado tree: a profile (~10 ft wide x 15 ft tall in a yard; sets fruit without a pollinizer; inland pick by Sept)",
+          "url": "https://gregalder.com/yardposts/the-reed-avocado-tree-a-profile/"
+        }
+      ]
+    },
+    {
+      "id": "fuerte_avocado",
+      "displayName": "Fuerte Avocado",
+      "commonName": "Avocado",
+      "variety": "Fuerte",
+      "color": "#6DBE45",
+      "icon": "avocado_pear",
+      "matureHeightM": [
+        6.1,
+        9.14
+      ],
+      "matureSpreadM": [
+        4.57,
+        7.62
+      ],
+      "minMaintainableSpreadM": 3.05,
+      "defaultTargetSpreadM": 4.57,
+      "trunkHeightM": 0.61,
+      "chillHoursRequired": null,
+      "minTempToleranceC": -2.8,
+      "frostTender": true,
+      "warmthPreference": "neutral",
+      "sunRequirement": "full",
+      "minSunHoursPerDay": 6,
+      "idealSunHoursPerDay": 8,
+      "waterNeed": "high",
+      "deciduous": false,
+      "leafOffMonths": [],
+      "shadeDensityLeafOn": 0.9,
+      "shadeDensityLeafOff": 0.9,
+      "pollination": {
+        "selfFertile": "partial",
+        "avocadoFloweringType": "B",
+        "partnerBenefit": "recommended",
+        "partnerRule": "avocadoComplementaryType",
+        "maxPartnerDistanceM": 15.2
+      },
+      "harvestWindows": [
+        {
+          "startMonth": 11,
+          "endMonth": 4,
+          "peakMonths": [
+            12,
+            1,
+            2
+          ]
+        }
+      ],
+      "habit": "Large, spreading tree; alternate bearing.",
+      "estimates": [
+        "matureSpreadM upper bound",
+        "minMaintainableSpreadM",
+        "waterNeed",
+        "shadeDensityLeafOn",
+        "maxPartnerDistanceM",
+        "peakMonths"
+      ],
+      "sources": [
+        {
+          "fields": [
+            "avocadoFloweringType",
+            "minTempToleranceC",
+            "harvestWindows",
+            "habit"
+          ],
+          "title": "UC Master Gardeners - Avocado varieties (Fuerte: type B, 27 F, Nov-Mar, very large tree, alternate bearing)",
+          "url": "https://www.ucanr.edu/node/129809"
+        },
+        {
+          "fields": [
+            "matureHeightM",
+            "matureSpreadM",
+            "partnerBenefit",
+            "harvestWindows"
+          ],
+          "title": "Four Winds Growers - Fuerte Avocado (20-30 ft tall, 15 ft wide, spreading; type B needs a type A nearby in most climates; Jan-May; to 28 F)",
+          "url": "https://www.fourwindsgrowers.com/products/fuerte-avocado-tree"
+        }
+      ]
+    },
+    {
+      "id": "cheena_jackfruit",
+      "displayName": "Cheena Jackfruit",
+      "commonName": "Jackfruit (Jack-edak hybrid)",
+      "variety": "Cheena",
+      "color": "#B5C934",
+      "icon": "jackfruit",
+      "matureHeightM": [
+        3.05,
+        6.1
+      ],
+      "matureSpreadM": [
+        3.05,
+        6.1
+      ],
+      "minMaintainableSpreadM": 1.83,
+      "defaultTargetSpreadM": 3.66,
+      "trunkHeightM": 0.61,
+      "chillHoursRequired": null,
+      "minTempToleranceC": -1.1,
+      "frostTender": true,
+      "warmthPreference": "warm",
+      "sunRequirement": "full",
+      "minSunHoursPerDay": 6,
+      "idealSunHoursPerDay": 8,
+      "waterNeed": "high",
+      "deciduous": false,
+      "leafOffMonths": [],
+      "shadeDensityLeafOn": 0.85,
+      "shadeDensityLeafOff": 0.85,
+      "pollination": {
+        "selfFertile": true,
+        "partnerBenefit": "none"
+      },
+      "harvestWindows": [
+        {
+          "startMonth": 7,
+          "endMonth": 10,
+          "peakMonths": [
+            8,
+            9
+          ]
+        }
+      ],
+      "habit": "Cheena is a jackfruit x chempedak hybrid (Artocarpus x integer); smaller and more cold-tolerant than typical jackfruit; fruits near the trunk base so it can be pruned short.",
+      "estimates": [
+        "matureSpreadM",
+        "minMaintainableSpreadM",
+        "selfFertile",
+        "shadeDensityLeafOn",
+        "harvestWindows (low confidence: no San Diego data found)"
+      ],
+      "sources": [
+        {
+          "fields": [
+            "matureHeightM",
+            "minTempToleranceC",
+            "sunRequirement",
+            "waterNeed",
+            "habit"
+          ],
+          "title": "Top Tropicals - Jack-edak tree Cheena (small tree 10-20 ft; to ~30 F short periods; full sun to part shade; regular water; can prune as short as you want)",
+          "url": "https://toptropicals.com/store/item/4692.htm"
+        },
+        {
+          "fields": [
+            "habit"
+          ],
+          "title": "Top Tropicals - Jack-edak Cheena article (widely branched, more cold resistant)",
+          "url": "https://toptropicals.com/html/toptropicals/articles/fruit/cheena.htm"
+        }
+      ]
+    },
+    {
+      "id": "black_mulberry",
+      "displayName": "Everbearing Mulberry",
+      "commonName": "Black Mulberry",
+      "variety": "Morus nigra (cultivar TBD)",
+      "color": "#5B2A6E",
+      "icon": "mulberry",
+      "matureHeightM": [
+        6.1,
+        9.14
+      ],
+      "matureSpreadM": [
+        6.1,
+        10.67
+      ],
+      "minMaintainableSpreadM": 2.44,
+      "defaultTargetSpreadM": 3.66,
+      "trunkHeightM": 0.61,
+      "chillHoursRequired": 200,
+      "minTempToleranceC": -17.8,
+      "frostTender": false,
+      "warmthPreference": "neutral",
+      "sunRequirement": "full",
+      "minSunHoursPerDay": 6,
+      "idealSunHoursPerDay": 8,
+      "waterNeed": "medium",
+      "deciduous": true,
+      "leafOffMonths": [
+        12,
+        1,
+        2
+      ],
+      "shadeDensityLeafOn": 0.8,
+      "shadeDensityLeafOff": 0.2,
+      "pollination": {
+        "selfFertile": true,
+        "partnerBenefit": "none"
+      },
+      "harvestWindows": [
+        {
+          "startMonth": 5,
+          "endMonth": 7,
+          "peakMonths": [
+            6
+          ]
+        }
+      ],
+      "habit": "Wide, spreading; bleeds at large cuts, so prefer light dormant pruning.",
+      "estimates": [
+        "matureHeightM lower bound",
+        "minMaintainableSpreadM",
+        "defaultTargetSpreadM",
+        "chillHoursRequired (depends on cultivar: Black Beauty <=200, Persian 400-600)",
+        "leafOffMonths",
+        "shade densities",
+        "harvestWindows endMonth"
+      ],
+      "sources": [
+        {
+          "fields": [
+            "matureHeightM",
+            "matureSpreadM",
+            "minTempToleranceC",
+            "deciduous",
+            "harvestWindows",
+            "waterNeed",
+            "habit"
+          ],
+          "title": "Growables / CRFG-style fact sheet - Black Mulberry (30 ft x 35 ft; zone 7+; May-June; somewhat drought resistant; avoid cuts >2 in)",
+          "url": "https://growables.com/information/TropicalFruit/Mulberry.htm"
+        },
+        {
+          "fields": [
+            "chillHoursRequired",
+            "selfFertile"
+          ],
+          "title": "Dave Wilson Nursery - Fruiting mulberries (Black Beauty: 200 hrs or less, self-fruitful; Persian: 400-600 hrs)",
+          "url": "https://www.wheretobuy.davewilson.com/product-information/product/fruiting-mulberries"
+        }
+      ]
+    },
+    {
+      "id": "flora_gold_apricot",
+      "displayName": "Flora Gold Apricot",
+      "commonName": "Apricot",
+      "variety": "Flora Gold",
+      "color": "#E0A030",
+      "icon": "apricot",
+      "matureHeightM": [
+        3.66,
+        4.57
+      ],
+      "matureSpreadM": [
+        3.66,
+        4.57
+      ],
+      "minMaintainableSpreadM": 2.44,
+      "defaultTargetSpreadM": 3.66,
+      "trunkHeightM": 0.61,
+      "chillHoursRequired": 400,
+      "chillNote": "Listed as '400 or fewer'. Site averages ~154 h below 45 F (range 73-314), so expect light or irregular crops in most winters.",
+      "minTempToleranceC": -23.3,
+      "frostTender": false,
+      "warmthPreference": "cool",
+      "sunRequirement": "full",
+      "minSunHoursPerDay": 6,
+      "idealSunHoursPerDay": 8,
+      "waterNeed": "medium",
+      "deciduous": true,
+      "leafOffMonths": [
+        12,
+        1,
+        2
+      ],
+      "shadeDensityLeafOn": 0.7,
+      "shadeDensityLeafOff": 0.2,
+      "pollination": {
+        "selfFertile": true,
+        "partnerBenefit": "none"
+      },
+      "harvestWindows": [
+        {
+          "startMonth": 5,
+          "endMonth": 6,
+          "peakMonths": [
+            6
+          ]
+        }
+      ],
+      "habit": "Early apricot, 2-3 weeks before Blenheim.",
+      "estimates": [
+        "matureHeightM/matureSpreadM (no Flora Gold size published; used semi-dwarf apricot Gold Kist 12-15 ft)",
+        "minMaintainableSpreadM",
+        "minTempToleranceC",
+        "waterNeed",
+        "leafOffMonths",
+        "shade densities"
+      ],
+      "sources": [
+        {
+          "fields": [
+            "chillHoursRequired",
+            "selfFertile",
+            "harvestWindows",
+            "habit"
+          ],
+          "title": "Dave Wilson Nursery - Flora Gold apricot (400 or fewer chill hours; self-fruitful; June 1-10 in their region)",
+          "url": "https://www.davewilson.com/nurseries/products/fruit-trees/apricot/flora_gold/"
+        },
+        {
+          "fields": [
+            "matureHeightM",
+            "matureSpreadM"
+          ],
+          "title": "Roger's Gardens - Gold Kist semi-dwarf apricot (12-15 ft x 12-15 ft; proxy for size)",
+          "url": "https://www.rogersgardens.com/products/11111288011"
+        }
+      ]
+    },
+    {
+      "id": "cara_cara_orange",
+      "displayName": "Cara Cara Orange",
+      "commonName": "Navel Orange",
+      "variety": "Cara Cara",
+      "color": "#FFB673",
+      "icon": "orange_slice_pink",
+      "matureHeightM": [
+        3.05,
+        4.57
+      ],
+      "matureSpreadM": [
+        3.05,
+        4.57
+      ],
+      "minMaintainableSpreadM": 1.83,
+      "defaultTargetSpreadM": 3.05,
+      "trunkHeightM": 0.61,
+      "chillHoursRequired": null,
+      "minTempToleranceC": -2.2,
+      "frostTender": true,
+      "warmthPreference": "warm",
+      "sunRequirement": "full",
+      "minSunHoursPerDay": 6,
+      "idealSunHoursPerDay": 8,
+      "waterNeed": "medium",
+      "deciduous": false,
+      "leafOffMonths": [],
+      "shadeDensityLeafOn": 0.85,
+      "shadeDensityLeafOff": 0.85,
+      "pollination": {
+        "selfFertile": true,
+        "partnerBenefit": "none"
+      },
+      "harvestWindows": [
+        {
+          "startMonth": 12,
+          "endMonth": 4,
+          "peakMonths": [
+            1,
+            2
+          ]
+        }
+      ],
+      "habit": "Pink-fleshed navel. Size assumes semi-dwarf rootstock (most nursery trees).",
+      "estimates": [
+        "matureSpreadM",
+        "minMaintainableSpreadM",
+        "waterNeed",
+        "shadeDensityLeafOn",
+        "harvestWindows (UC says maturity similar to Washington navel; months inferred)"
+      ],
+      "sources": [
+        {
+          "fields": [
+            "matureHeightM",
+            "minTempToleranceC",
+            "selfFertile",
+            "idealSunHoursPerDay"
+          ],
+          "title": "Four Winds Growers - Cara Cara (semi-dwarf 10-15 ft in ground; protect below 28 F; self-fertile; 8 h sun)",
+          "url": "https://www.fourwindsgrowers.com/products/cara-cara-sweet-orange"
+        },
+        {
+          "fields": [
+            "harvestWindows"
+          ],
+          "title": "UC ANR - Cara Cara navel (harvest maturity similar to Washington navel; commercial 10x20 ft spacing)",
+          "url": "https://ucanr.edu/node/108455"
+        }
+      ]
+    },
+    {
+      "id": "santa_teresa_lemon",
+      "displayName": "Santa Teresa Lemon",
+      "commonName": "Lemon",
+      "variety": "Santa Teresa (Femminello)",
+      "color": "#F2D43D",
+      "icon": "lemon",
+      "matureHeightM": [
+        3.05,
+        4.57
+      ],
+      "matureSpreadM": [
+        3.05,
+        4.57
+      ],
+      "minMaintainableSpreadM": 1.83,
+      "defaultTargetSpreadM": 3.05,
+      "trunkHeightM": 0.61,
+      "chillHoursRequired": null,
+      "minTempToleranceC": 0,
+      "frostTender": true,
+      "warmthPreference": "warm",
+      "sunRequirement": "full",
+      "minSunHoursPerDay": 6,
+      "idealSunHoursPerDay": 8,
+      "waterNeed": "medium",
+      "deciduous": false,
+      "leafOffMonths": [],
+      "shadeDensityLeafOn": 0.85,
+      "shadeDensityLeafOff": 0.85,
+      "pollination": {
+        "selfFertile": true,
+        "partnerBenefit": "none"
+      },
+      "harvestWindows": [
+        {
+          "startMonth": 1,
+          "endMonth": 12,
+          "peakMonths": [
+            12,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "habit": "Vigorous, moderate size, few thorns; sets fruit through the year. Size assumes semi-dwarf rootstock.",
+      "estimates": [
+        "matureSpreadM",
+        "minMaintainableSpreadM",
+        "waterNeed",
+        "shadeDensityLeafOn",
+        "peakMonths"
+      ],
+      "sources": [
+        {
+          "fields": [
+            "matureHeightM",
+            "minTempToleranceC",
+            "idealSunHoursPerDay",
+            "waterNeed"
+          ],
+          "title": "Four Winds Growers - Santa Teresa Femminello lemon (semi-dwarf 10-15 ft in ground; protect below 32 F; 8 h sun; weekly deep watering)",
+          "url": "https://www.fourwindsgrowers.com/products/santa-teresa-feminillo-lemon-one-year-old-tree"
+        },
+        {
+          "fields": [
+            "harvestWindows",
+            "habit"
+          ],
+          "title": "UC Riverside Citrus Variety Collection - Femminello (moderate size, few thorns, fruits throughout the year)",
+          "url": "https://citrusvariety.ucr.edu/citrus/femminello.html"
+        }
+      ]
+    },
+    {
+      "id": "white_madeira_fig",
+      "displayName": "White Madeira Fig",
+      "commonName": "Fig",
+      "variety": "White Madeira",
+      "color": "#A9825A",
+      "icon": "fig_cut",
+      "matureHeightM": [
+        3.05,
+        6.1
+      ],
+      "matureSpreadM": [
+        3.05,
+        7.62
+      ],
+      "minMaintainableSpreadM": 1.83,
+      "defaultTargetSpreadM": 3.66,
+      "trunkHeightM": 0.61,
+      "chillHoursRequired": 100,
+      "minTempToleranceC": -15,
+      "frostTender": false,
+      "warmthPreference": "warm",
+      "sunRequirement": "full",
+      "minSunHoursPerDay": 6,
+      "idealSunHoursPerDay": 8,
+      "waterNeed": "low",
+      "deciduous": true,
+      "leafOffMonths": [
+        12,
+        1,
+        2
+      ],
+      "shadeDensityLeafOn": 0.8,
+      "shadeDensityLeafOff": 0.2,
+      "pollination": {
+        "selfFertile": true,
+        "partnerBenefit": "none"
+      },
+      "harvestWindows": [
+        {
+          "startMonth": 6,
+          "endMonth": 7,
+          "peakMonths": [
+            7
+          ],
+          "label": "breba"
+        },
+        {
+          "startMonth": 8,
+          "endMonth": 10,
+          "peakMonths": [
+            9
+          ],
+          "label": "main"
+        }
+      ],
+      "habit": "Late-ripening, very sweet berry-flavored fig. Needs summer heat to ripen well.",
+      "estimates": [
+        "matureSpreadM upper bound",
+        "minMaintainableSpreadM",
+        "chillHoursRequired (generic fig value)",
+        "waterNeed",
+        "leafOffMonths",
+        "shade densities",
+        "breba window (low confidence; variety is mainly a main-crop fig)"
+      ],
+      "sources": [
+        {
+          "fields": [
+            "matureHeightM",
+            "minTempToleranceC",
+            "selfFertile",
+            "harvestWindows main"
+          ],
+          "title": "One Green World - White Madeira fig (10-20 ft, smaller with pruning; Late Aug-Oct; hardy to 0-5 F; self-fruitful)",
+          "url": "https://onegreenworld.com/product/white-madeira-fig/"
+        },
+        {
+          "fields": [
+            "matureSpreadM",
+            "chillHoursRequired",
+            "harvestWindows breba",
+            "warmthPreference"
+          ],
+          "title": "UC ANR Home Orchard - Fig (20-30 ft with equal spread; very little chilling; breba mid-summer; needs heat)",
+          "url": "https://homeorchard.ucanr.edu/Fruits_&_Nuts/Fig/"
+        },
+        {
+          "fields": [
+            "chillHoursRequired"
+          ],
+          "title": "Dave Wilson Nursery - Figs (most varieties ~100 chill hours)",
+          "url": "https://www.wheretobuy.davewilson.com/product-information/product/figs"
+        }
+      ]
+    },
+    {
+      "id": "garden_rose",
+      "displayName": "Rose",
+      "commonName": "Rose",
+      "variety": "Garden rose (hybrid tea / shrub)",
+      "color": "#C2185B",
+      "icon": "rose",
+      "matureHeightM": [
+        0.91,
+        1.83
+      ],
+      "matureSpreadM": [
+        0.76,
+        1.52
+      ],
+      "minMaintainableSpreadM": 0.61,
+      "defaultTargetSpreadM": 1.22,
+      "trunkHeightM": 0.1,
+      "chillHoursRequired": null,
+      "chillNote": "No chilling needed in San Diego; roses are pruned hard in January instead of going dormant.",
+      "minTempToleranceC": -23,
+      "frostTender": false,
+      "warmthPreference": "neutral",
+      "sunRequirement": "full",
+      "minSunHoursPerDay": 6,
+      "idealSunHoursPerDay": 8,
+      "waterNeed": "medium",
+      "deciduous": true,
+      "leafOffMonths": [
+        1
+      ],
+      "shadeDensityLeafOn": 0.6,
+      "shadeDensityLeafOff": 0.15,
+      "pollination": {
+        "selfFertile": true,
+        "partnerBenefit": "none"
+      },
+      "harvestWindows": [],
+      "habit": "A shrub: canes come from the ground, so there is no trunk (a 4 in crown is used so the model has a base). Flowers spring through fall; hips in fall.",
+      "estimates": [
+        "matureSpreadM",
+        "minMaintainableSpreadM",
+        "defaultTargetSpreadM",
+        "trunkHeightM (shrub: ~4 in crown, not the 2 ft used for trees)",
+        "minTempToleranceC (hardy to about USDA zone 6)",
+        "waterNeed",
+        "leafOffMonths (semi-evergreen on the coast; pruned in January)",
+        "shade densities"
+      ],
+      "sources": [
+        {
+          "fields": [
+            "matureHeightM",
+            "sunRequirement",
+            "minSunHoursPerDay",
+            "waterNeed"
+          ],
+          "title": "UC IPM - Roses cultural practices (6+ hours of direct sun; irrigate in most of California)",
+          "url": "https://ipm.ucanr.edu/home-and-landscape/roses-cultural-practices-and-weed-control/"
+        },
+        {
+          "fields": [
+            "matureHeightM",
+            "idealSunHoursPerDay"
+          ],
+          "title": "UC Master Gardeners of Monterey Bay - Roses (hybrid teas 3-5 ft; full sun all day near the coast)",
+          "url": "https://ucanr.edu/node/98430"
+        },
+        {
+          "fields": [
+            "leafOffMonths"
+          ],
+          "title": "UC Master Gardeners SLO - Pruning rose bushes (prune December-January on the coast)",
+          "url": "https://ccfruitandnuts.ucanr.edu/node/129797"
+        }
+      ]
+    },
+    {
+      "id": "lavender_lady_lilac",
+      "displayName": "Lavender Lady Lilac",
+      "commonName": "Lilac",
+      "variety": "Lavender Lady (Descanso hybrid)",
+      "color": "#9B6BC8",
+      "icon": "lilac",
+      "matureHeightM": [
+        2.44,
+        3.05
+      ],
+      "matureSpreadM": [
+        1.83,
+        2.44
+      ],
+      "minMaintainableSpreadM": 1.52,
+      "defaultTargetSpreadM": 2.13,
+      "trunkHeightM": 0.15,
+      "chillHoursRequired": [
+        200,
+        400
+      ],
+      "chillNote": "Sources disagree: nurseries and Sunset call the Descanso hybrids low-chill (roughly 200-400 h); one extension source says 500+. The site has ~154 h, so expect a chill warning and lighter bloom some years.",
+      "minTempToleranceC": -35,
+      "frostTender": false,
+      "warmthPreference": "neutral",
+      "sunRequirement": "full",
+      "minSunHoursPerDay": 6,
+      "idealSunHoursPerDay": 8,
+      "waterNeed": "medium",
+      "deciduous": true,
+      "leafOffMonths": [
+        12,
+        1,
+        2
+      ],
+      "shadeDensityLeafOn": 0.75,
+      "shadeDensityLeafOff": 0.2,
+      "pollination": {
+        "selfFertile": true,
+        "partnerBenefit": "none"
+      },
+      "harvestWindows": [],
+      "habit": "The first low-chill lilac (Lammerts, Rancho del Descanso, 1954); blooms in mild-winter climates where common lilacs fail. A multi-stemmed shrub: no trunk, so a ~6 in crown is used. Fragrant lavender flowers in late winter to spring.",
+      "estimates": [
+        "matureSpreadM",
+        "minMaintainableSpreadM",
+        "defaultTargetSpreadM",
+        "trunkHeightM (multi-stemmed shrub, not the 2 ft used for trees)",
+        "chillHoursRequired (sources disagree, 200-500+)",
+        "waterNeed",
+        "leafOffMonths",
+        "shade densities"
+      ],
+      "sources": [
+        {
+          "fields": [
+            "matureHeightM",
+            "chillHoursRequired",
+            "habit"
+          ],
+          "title": "Sunset - Mild-climate lilacs ('Lavender Lady' 8-10 ft; first low-chill lilac from Southern California)",
+          "url": "https://sunset.com/garden/flowers-plants/mild-climate-lilacs"
+        },
+        {
+          "fields": [
+            "chillHoursRequired",
+            "habit"
+          ],
+          "title": "Blooming Expert - Lilacs for zone 9 / 10 (Descanso hybrids need ~200-400 chill hours; Lavender Lady released 1954)",
+          "url": "https://www.bloomingexpert.com/tips/lilac/growing-zone-10-16/"
+        },
+        {
+          "fields": [
+            "matureSpreadM",
+            "minTempToleranceC",
+            "sunRequirement"
+          ],
+          "title": "L.E. Cooke - Lavender Lady lilac (spread 6-8 ft; hardy to USDA zone 4)",
+          "url": "https://www.lecooke.com/Images/Shrubs/Lilacs/lavender_lady(CMYK).pdf"
+        },
+        {
+          "fields": [
+            "chillHoursRequired"
+          ],
+          "title": "Sacramento Digs Gardening - even low-chill lilacs can need 500+ chill hours",
+          "url": "https://sacdigsgardening.blogspot.com/2021/04/winter-chill-brings-out-spring-lilacs.html"
+        }
+      ]
+    },
+    {
+      "id": "grape",
+      "displayName": "Grape",
+      "commonName": "Grape Vine",
+      "variety": "General",
+      "color": "#5E6BC4",
+      "icon": "grape_cluster",
+      "trellisOnly": true,
+      "vineSpacingM": {
+        "default": 1.83,
+        "recommendedRange": [
+          1.22,
+          2.74
+        ]
+      },
+      "trellisHeightM": 1.83,
+      "foliageHalfWidthM": 0.46,
+      "trunkHeightM": 0.61,
+      "chillHoursRequired": null,
+      "chillNote": "Varies by variety; pick low-chill varieties for this site. Add per-variety values later.",
+      "minTempToleranceC": -15,
+      "frostTender": false,
+      "warmthPreference": "warm",
+      "sunRequirement": "full",
+      "minSunHoursPerDay": 7,
+      "idealSunHoursPerDay": 8,
+      "waterNeed": "low",
+      "deciduous": true,
+      "leafOffMonths": [
+        12,
+        1,
+        2
+      ],
+      "shadeDensityLeafOn": 0.6,
+      "shadeDensityLeafOff": 0.15,
+      "pollination": {
+        "selfFertile": true,
+        "partnerBenefit": "none"
+      },
+      "harvestWindows": [
+        {
+          "startMonth": 7,
+          "endMonth": 10,
+          "peakMonths": [
+            8,
+            9
+          ]
+        }
+      ],
+      "estimates": [
+        "trellisHeightM",
+        "foliageHalfWidthM",
+        "minTempToleranceC",
+        "waterNeed (UC: every 2-3 weeks in moderate climate; more inland)",
+        "leafOffMonths",
+        "shade densities",
+        "selfFertile (most table/wine grapes)"
+      ],
+      "sources": [
+        {
+          "fields": [
+            "vineSpacingM",
+            "sunRequirement",
+            "waterNeed",
+            "harvestWindows"
+          ],
+          "title": "UC IPM - Cultural tips for growing grape (vines 4-8 ft apart; full sun; irrigate every 2-3 weeks; mid-July to early Oct)",
+          "url": "https://ipm.ucanr.edu/home-and-landscape/cultural-tips-for-growing-grape/"
+        },
+        {
+          "fields": [
+            "vineSpacingM",
+            "minSunHoursPerDay"
+          ],
+          "title": "UC Master Gardeners - Grapes in the home garden (6-9 ft in row; 7-8 h sun)",
+          "url": "https://ucanr.edu/node/152240"
+        }
+      ]
+    }
+  ]
+}

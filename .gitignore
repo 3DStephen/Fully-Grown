@@ -1,0 +1,24 @@
+node_modules
+dist
+test-results
+playwright-report
+.claude-tmp
+.env
+.env.*
+
+# Private site data (home address, coordinates)
+scripts/site.config.json
+src/data/site.local.json
+
+# Render lab
+scripts/render-lab/.env
+scripts/render-lab/out
+
+# Personal garden files and house scans. Only Projects/examples/ is tracked.
+*.plants
+!Projects/examples/*.plants
+Projects/*
+!Projects/examples/
+!Projects/README.md
+Assets/
+*.fbx

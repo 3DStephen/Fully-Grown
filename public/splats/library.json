@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "black_mulberry__standin",
+      "speciesId": "black_mulberry",
+      "file": "black_mulberry__standin.ply",
+      "placeholder": true,
+      "maturity": "mature",
+      "season": "summer",
+      "light": "noon",
+      "measured": {
+        "up": "+z",
+        "count": 9000,
+        "groundZ": 0.16161584854125977,
+        "height": 4.138786315917969,
+        "trunkX": -0.033305875957012177,
+        "trunkY": -0.0032764256466180086,
+        "canopyDiameter": 3.7146286964416504,
+        "trunkHeight": 0.6208179473876952
+      },
+      "source": {
+        "generator": "procedural",
+        "note": "Stand-in: size and leaf color only, not a likeness."
+      },
+      "addedAt": "2026-11-14T15:52:58.890Z"
+    },
+    {
+      "id": "cara_cara_orange__standin",
+      "speciesId": "cara_cara_orange",
+      "file": "cara_cara_orange__standin.ply",
+      "placeholder": true,
+      "maturity": "mature",
+      "season": "summer",
+      "light": "noon",
+      "measured": {
+        "up": "+z",
+        "count": 9000,
+        "groundZ": 0.1103118509054184,
+        "height": 3.5775302797555923,
+        "trunkX": -0.0013051708228886127,
+        "trunkY": -0.008950626477599144,
+        "canopyDiameter": 3.066102981567383,
+        "trunkHeight": 0.6260677989572286
+      },
+      "source": {
+        "generator": "procedural",
+        "note": "Stand-in: size and leaf color only, not a likeness."
+      },
+      "addedAt": "2026-11-14T15:52:58.903Z"
+    },
+    {
+      "id": "cheena_jackfruit__standin",
+      "speciesId": "cheena_jackfruit",
+      "file": "cheena_jackfruit__standin.ply",
+      "placeholder": true,
+      "maturity": "mature",
+      "season": "summer",
+      "light": "noon",
+      "measured": {
+        "up": "+z",
+        "count": 9000,
+        "groundZ": 0.16460411250591278,
+        "height": 4.14664514362812,
+        "trunkX": -0.02722219191491604,
+        "trunkY": -0.005695787258446217,
+        "canopyDiameter": 3.706364154815674,
+        "trunkHeight": 0.6219967715442181
+      },
+      "source": {
+        "generator": "procedural",
+        "note": "Stand-in: size and leaf color only, not a likeness."
+      },
+      "addedAt": "2026-11-14T15:52:58.881Z"
+    },
+    {
+      "id": "flora_gold_apricot__standin",
+      "speciesId": "flora_gold_apricot",
+      "file": "flora_gold_apricot__standin.ply",
+      "placeholder": true,
+      "maturity": "mature",
+      "season": "summer",
+      "light": "noon",
+      "measured": {
+        "up": "+z",
+        "count": 9000,
+        "groundZ": 0.13375286757946014,
+        "height": 4.185152009129524,
+        "trunkX": -0.00884473416954279,
+        "trunkY": 0.012019665911793709,
+        "canopyDiameter": 3.6760647296905518,
+        "trunkHeight": 0.6277728013694286
+      },
+      "source": {
+        "generator": "procedural",
+        "note": "Stand-in: size and leaf color only, not a likeness."
+      },
+      "addedAt": "2026-11-14T15:52:58.897Z"
+    },
+    {
+      "id": "fuerte_avocado__standin",
+      "speciesId": "fuerte_avocado",
+      "file": "fuerte_avocado__standin.ply",
+      "placeholder": true,
+      "maturity": "mature",
+      "season": "summer",
+      "light": "noon",
+      "measured": {
+        "up": "+z",
+        "count": 9000,
+        "groundZ": 0.1878991276025772,
+        "height": 5.025874122977257,
+        "trunkX": 0.017011551186442375,
+        "trunkY": 0.012831914238631725,
+        "canopyDiameter": 4.63153600692749,
+        "trunkHeight": 0.6282342653721571
+      },
+      "source": {
+        "generator": "procedural",
+        "note": "Stand-in: size and leaf color only, not a likeness."
+      },
+      "addedAt": "2026-11-14T15:52:58.866Z"
+    },
+    {
+      "id": "garden_rose__standin",
+      "speciesId": "garden_rose",
+      "file": "garden_rose__standin.ply",
+      "placeholder": true,
+      "maturity": "mature",
+      "season": "summer",
+      "light": "noon",
+      "measured": {
+        "up": "+z",
+        "count": 9000,
+        "groundZ": 0.04434064403176308,
+        "height": 1.2865618132054806,
+        "trunkX": -0.004574332386255264,
+        "trunkY": -0.0021751991007477045,
+        "canopyDiameter": 1.233885407447815,
+        "trunkHeight": 0.09649213599041104
+      },
+      "source": {
+        "generator": "procedural",
+        "note": "Stand-in: size and leaf color only, not a likeness."
+      },
+      "addedAt": "2026-11-14T15:52:58.922Z"
+    },
+    {
+      "id": "grape__standin",
+      "speciesId": "grape",
+      "file": "grape__standin.ply",
+      "placeholder": true,
+      "maturity": "mature",
+      "season": "summer",
+      "light": "noon",
+      "measured": {
+        "up": "+z",
+        "count": 9000,
+        "groundZ": 0.10371174663305283,
+        "height": 1.6748242154717445,
+        "trunkX": -0.0015375529183074832,
+        "trunkY": -0.006803993135690689,
+        "canopyDiameter": 1.8353393077850342,
+        "trunkHeight": 0.544317870028317
+      },
+      "source": {
+        "generator": "procedural",
+        "note": "Stand-in: size and leaf color only, not a likeness."
+      },
+      "addedAt": "2026-11-14T15:52:58.935Z"
+    },
+    {
+      "id": "lavender_lady_lilac__standin",
+      "speciesId": "lavender_lady_lilac",
+      "file": "lavender_lady_lilac__standin.ply",
+      "placeholder": true,
+      "maturity": "mature",
+      "season": "summer",
+      "light": "noon",
+      "measured": {
+        "up": "+z",
+        "count": 9000,
+        "groundZ": 0.07276170700788498,
+        "height": 2.2417395785450935,
+        "trunkX": 8.008947770576924e-05,
+        "trunkY": 0.008883479982614517,
+        "canopyDiameter": 2.1641228199005127,
+        "trunkHeight": 0.168130468390882
+      },
+      "source": {
+        "generator": "procedural",
+        "note": "Stand-in: size and leaf color only, not a likeness."
+      },
+      "addedAt": "2026-11-14T15:52:58.928Z"
+    },
+    {
+      "id": "reed_avocado__standin",
+      "speciesId": "reed_avocado",
+      "file": "reed_avocado__standin.ply",
+      "placeholder": true,
+      "maturity": "mature",
+      "season": "summer",
+      "light": "noon",
+      "measured": {
+        "up": "+z",
+        "count": 9000,
+        "groundZ": 0.13147786259651184,
+        "height": 3.560930222272873,
+        "trunkX": -0.0235229954123497,
+        "trunkY": -0.00872456468641758,
+        "canopyDiameter": 3.0720534324645996,
+        "trunkHeight": 0.6231627888977527
+      },
+      "source": {
+        "generator": "procedural",
+        "note": "Stand-in: size and leaf color only, not a likeness."
+      },
+      "addedAt": "2026-11-14T15:52:58.848Z"
+    },
+    {
+      "id": "santa_teresa_lemon__standin",
+      "speciesId": "santa_teresa_lemon",
+      "file": "santa_teresa_lemon__standin.ply",
+      "placeholder": true,
+      "maturity": "mature",
+      "season": "summer",
+      "light": "noon",
+      "measured": {
+        "up": "+z",
+        "count": 9000,
+        "groundZ": 0.10143309831619263,
+        "height": 3.609128415584564,
+        "trunkX": -0.011536598205566406,
+        "trunkY": 0.0043508089147508144,
+        "canopyDiameter": 3.076413154602051,
+        "trunkHeight": 0.6315974727272987
+      },
+      "source": {
+        "generator": "procedural",
+        "note": "Stand-in: size and leaf color only, not a likeness."
+      },
+      "addedAt": "2026-11-14T15:52:58.910Z"
+    },
+    {
+      "id": "white_madeira_fig__standin",
+      "speciesId": "white_madeira_fig",
+      "file": "white_madeira_fig__standin.ply",
+      "placeholder": true,
+      "maturity": "mature",
+      "season": "summer",
+      "light": "noon",
+      "measured": {
+        "up": "+z",
+        "count": 9000,
+        "groundZ": 0.1613530069589615,
+        "height": 4.147605523467064,
+        "trunkX": 0.017290476709604263,
+        "trunkY": 0.009009703993797302,
+        "canopyDiameter": 3.690321922302246,
+        "trunkHeight": 0.6221408285200596
+      },
+      "source": {
+        "generator": "procedural",
+        "note": "Stand-in: size and leaf color only, not a likeness."
+      },
+      "addedAt": "2026-11-14T15:52:58.916Z"
+    }
+  ]
+}

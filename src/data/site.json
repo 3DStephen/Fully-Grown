@@ -1,0 +1,44 @@
+{
+  "label": "San Diego, CA",
+  "lat": 32.7157,
+  "lon": -117.1611,
+  "geocodeSource": "Placeholder: San Diego city center. Run npm run fetch-site to create a private src/data/site.local.json for your own address.",
+  "source": "Open-Meteo Historical Weather API (ERA5-based reanalysis), hourly temperature_2m, 2015-08-01 to 2025-07-31, America/Los_Angeles",
+  "fetchedAt": "2026-11-11",
+  "chillHours": {
+    "season": "Nov 1 - Feb 28/29, mean of 10 winters (2015-16 through 2024-25)",
+    "below45F": 154,
+    "between32and45F": 158,
+    "utahModelUnits": 327,
+    "below45F_byWinter": {
+      "2015": 133,
+      "2016": 119,
+      "2017": 80,
+      "2018": 228,
+      "2019": 167,
+      "2020": 120,
+      "2021": 160,
+      "2022": 314,
+      "2023": 145,
+      "2024": 73
+    },
+    "below45F_range": [
+      73,
+      314
+    ]
+  },
+  "avgWinterLowF": 47.2,
+  "avgAnnualExtremeMinF": 36.1,
+  "recordLowF": 33.4,
+  "recordLowDate": "2024-01-08",
+  "frostDaysPerYear": 0,
+  "usdaZone": "10b",
+  "usdaZoneSource": "phzmapi.org lookup (35-40 F); consistent with computed avg annual extreme min of 36.1 F",
+  "sunsetZone": "24",
+  "sunsetZoneSource": "SANDAG Sunset_Zones feature service, point query",
+  "caveats": [
+    "Reanalysis grid (~9-25 km) smooths extremes: real yard lows on clear, still nights can be several degrees colder than recordLowF, especially in low spots. Treat 33.4 F as optimistic; occasional light frost is possible.",
+    "Chill hours vary a lot year to year (73-314 below 45 F). Warnings should compare species needs to the mean AND mention the range.",
+    "All values are editable in Settings."
+  ]
+}

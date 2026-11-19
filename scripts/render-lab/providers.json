@@ -1,0 +1,6 @@
+{
+  "note": "Model ids move. These were current on 2026-11-16 (ai.google.dev, developers.openai.com, docs.bfl.ai). estCostUsd is a rough per-image figure for the scoreboard only.",
+  "gemini": { "model": "gemini-3.1-flash-image", "estCostUsd": 0.04, "envKey": "GEMINI_API_KEY" },
+  "openai": { "model": "gpt-image-2.5-flare", "quality": "high", "estCostUsd": 0.20, "envKey": "OPENAI_API_KEY" },
+  "bfl":    { "endpoint": "flux-2-pro", "estCostUsd": 0.03, "envKey": "BFL_API_KEY" }
+}

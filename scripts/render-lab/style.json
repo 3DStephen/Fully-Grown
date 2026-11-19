@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "note": "Shared look for every identity image. Edit, bump `version`, rerun. Every image records the version it was made with. Keep the whole plant visible, flat light, plain background: these are what the splat model needs (scripts/splat-test/README.md).",
+  "widthPx": 1024,
+  "heightPx": 1024,
+  "preamble": "A photograph of one single {plant}, the entire plant visible from the ground to the top with empty space around it, centered in the frame.",
+  "view": "Seen from eye level, slightly to one side, with a long lens so there is little perspective.",
+  "light": "Soft, even, shadowless daylight as on a bright overcast day. No cast shadow on the ground, no highlights, no lens flare.",
+  "background": "Plain uniform light-gray studio background and a plain light-gray floor, the same gray everywhere.",
+  "season": "Summer, in full leaf, at mature size.",
+  "finish": "Sharp focus everywhere, true-to-life color, not stylized, no vignette, no text, no watermark.",
+  "negative": "No other plants, no grass, no mulch, no people, no pots, no buildings, no fences, no sky, no horizon line, no props."
+}
