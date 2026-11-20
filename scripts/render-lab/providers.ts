@@ -2,7 +2,7 @@
 // One adapter per image service. Each takes the same request and returns PNG/JPEG bytes.
 // Verified against the vendors' docs on 2026-11-16; request shapes change, so check providers.json first when one fails.
 import { readFileSync } from 'node:fs';
-import { ProviderId, loadProviders, sleep } from './lib.ts';
+import { ProviderId, loadProviders, sleep } from './lib';
 
 export interface GenRequest { prompt: string; width: number; height: number; seed?: number; referenceImage?: string }
 export interface GenResult { bytes: Uint8Array; model: string; seed: number | null }
