@@ -5,8 +5,8 @@
 import { createServer } from 'node:http';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { PROVIDERS, ProviderId, listMeta, listPlants, loadState, loadStyle, plantDir, saveState } from './lib.ts';
-import { generate } from './generate.ts';
+import { PROVIDERS, ProviderId, listMeta, listPlants, loadState, loadStyle, plantDir, saveState } from './lib';
+import { generate } from './generate';
 
 const PORT = 7788;
 let busy: string | null = null;      // plant being generated, so the page can show it

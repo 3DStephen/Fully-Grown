@@ -7,8 +7,8 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { PROVIDERS, ProviderId, RenderMeta, buildPrompt, loadEnv, loadProviders, loadStyle, loadState, nextRun, normalize, plantDir, readJson, root, saveState } from './lib.ts';
-import { providers } from './providers.ts';
+import { PROVIDERS, ProviderId, RenderMeta, buildPrompt, loadEnv, loadProviders, loadStyle, loadState, nextRun, normalize, plantDir, readJson, root, saveState } from './lib';
+import { providers } from './providers';
 
 export interface GenerateOptions { plants: string[]; providerIds?: ProviderId[]; count?: number; ref?: string; subjectOverride?: string; log?: (s: string) => void }
 
