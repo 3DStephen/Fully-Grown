@@ -360,3 +360,13 @@ export function simplifyRing(ring: Vec2[], tol: number): Vec2[] {
   const a = dp(ring.slice(0, far + 1)), c = dp([...ring.slice(far), ring[0]]);
   return a.slice(0, -1).concat(c.slice(0, -1));
 }
+
+/** Plan-axis bounding width (x) and height (y), perimeter and enclosed area of a closed outline (meters, m²). */
+export function outlineStats(poly: Vec2[]): { width: number; height: number; perimeter: number; area: number } {
+  const b = bbox(poly);
+  const ok = poly.length > 0;
+  return {
+    width: ok ? b.maxX - b.minX : 0, height: ok ? b.maxY - b.minY : 0,
+    perimeter: polylineLength(poly, true), area: Math.abs(polygonArea(poly)),
+  };
+}

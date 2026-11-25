@@ -11,7 +11,10 @@ npm install
 npm run dev
 ```
 
-Then open the address it prints (normally http://localhost:5173). The app makes no network requests while running.
+Then open the address it prints (normally http://localhost:5173).
+
+On Windows you can instead double-click **`Start Fully Grown.bat`** in the project folder: it installs packages on first run, starts the server and opens the app in your browser. Close its window to stop the server.
+ The app makes no network requests while running.
 
 ## Other commands
 

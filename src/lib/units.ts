@@ -42,3 +42,9 @@ export function parseLength(text: string): number | null {
 
 export const fToC = (f: number) => (f - 32) * 5 / 9;
 export const cToF = (c: number) => c * 9 / 5 + 32;
+
+export const M2_PER_SQFT = M_PER_FT * M_PER_FT;
+/** Format square meters as square feet, e.g. "1,234 sq ft". */
+export function formatArea(m2: number): string {
+  return `${Math.round(m2 / M2_PER_SQFT).toLocaleString('en-US')} sq ft`;
+}
