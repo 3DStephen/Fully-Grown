@@ -2,7 +2,12 @@
 import { createRoot } from 'react-dom/client';
 import App from './App';
 import { useStore } from './store';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
 import './styles.css';
+import { applyTheme } from './components/ui/theme';
+
+applyTheme();
 
 createRoot(document.getElementById('root')!).render(<App />);
 

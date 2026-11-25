@@ -18,7 +18,7 @@ import { terrainGround, groundRaw } from '../lib/ground';
 import { coincidentTerrainPoints, faceSlopeDeg } from '../lib/terrain';
 import { buildRuleContext, checkPlant, evaluateRules, findValidSpot, findValidTrellisShift, measurePlant, plantCircle, plantPenalty, type Circle } from '../lib/rules';
 import { postPositions, trellisLength, trellisPivot, vinePositions } from '../lib/trellis';
-import { formatLength, M_PER_FT } from '../lib/units';
+import { formatFeet, formatLength, M_PER_FT } from '../lib/units';
 import { computeWarnings } from '../lib/warnings';
 import { shadowShapes } from '../lib/sun/shadows';
 import { sunDirection } from '../lib/sun/solar';
@@ -29,7 +29,7 @@ import { AreaLabel, areaInfo } from './AreaLabel';
 
 const SNAP_PX = 9;
 const RED = '#E03131';
-const SEL = '#1c7ed6';
+const SEL = '#2f7a4f'; // selection = the accent (DESIGN.md §9)
 /** Plant colors while the heatmap is on, so species colors don't tint it (icons keep their colors). */
 const GRAY_FILL = '#8a8a8a', GRAY_STROKE = '#5f5f5f';
 const PEN_TOOLS: Tool[] = ['zone', 'structure', 'area', 'path', 'trellis', 'terrain'];
@@ -43,7 +43,8 @@ type Drag =
   | { type: 'handle'; id: Id; index: number; which: 'in' | 'out'; moved: boolean }
   | { type: 'pen'; index: number; start: Vec2 }
   | { type: 'measure'; start: Vec2 }
-  | { type: 'bg'; start: Vec2; offset: Vec2; moved: boolean };
+  | { type: 'bg'; start: Vec2; offset: Vec2; moved: boolean }
+  | { type: 'canopy'; id: Id; was: number; moved: boolean };
 
 /** Plasma-like perceptually uniform ramp: dark blue-purple (little sun) → yellow (full sun). */
 export const RAMP = [[13, 8, 135], [84, 2, 163], [139, 10, 165], [185, 50, 137], [219, 92, 104], [244, 136, 73], [254, 188, 43], [240, 249, 33]];
@@ -61,7 +62,7 @@ function Px(p: { x: number; y: number; children: React.ReactNode }) {
 }
 
 /** Rotate a screen-space vector (y down) clockwise by deg — same as SVG rotate(deg). */
-function rotScreen(x: number, y: number, deg: number): [number, number] {
+export function rotScreen(x: number, y: number, deg: number): [number, number] {
   const a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
   return [x * c - y * s, x * s + y * c];
 }
@@ -108,6 +109,7 @@ export function Canvas() {
   const [box, setBox] = useState<{ a: Vec2; b: Vec2 } | null>(null);
   const [measure, setMeasure] = useState<{ a: Vec2; b: Vec2 } | null>(null);
   const [dragPlant, setDragPlant] = useState<Id | null>(null);
+  const [canopyDrag, setCanopyDrag] = useState<{ id: Id; was: number } | null>(null);
   const [bgImage, setBgImage] = useState<HTMLImageElement | null>(null);
 
   const project = useDisplayProject();
@@ -431,6 +433,13 @@ export function Canvas() {
       const anchorIdx = target.getAttribute('data-anchor');
       const handle = target.getAttribute('data-handle') as 'in' | 'out' | null;
       const selId = selection.length === 1 ? selection[0] : null;
+      // canopy edge handle: only on a tree that is already selected (no accidental resizes)
+      const canopyId = target.getAttribute('data-canopy');
+      if (canopyId && selId === canopyId) {
+        const pl = project.plants.find(q => q.id === canopyId);
+        if (pl) { drag.current = { type: 'canopy', id: canopyId, was: pl.targetCanopyDiameterM, moved: false }; setCanopyDrag({ id: canopyId, was: pl.targetCanopyDiameterM }); }
+        return;
+      }
       if (selId && anchorIdx != null) {
         const index = +anchorIdx;
         if (!handle && isDouble(`anchor:${selId}:${index}`)) { toggleAnchor(selId, index); return; }
@@ -549,6 +558,15 @@ export function Canvas() {
         break;
       }
       case 'box': setBox({ a: d.start, b: localXY(e) }); break;
+      case 'canopy': {
+        const pl = project.plants.find(q => q.id === d.id);
+        if (!pl) break;
+        if (!d.moved) { d.moved = true; s.checkpoint(); useStore.setState({ dragging: true }); }
+        const inch = 0.0254;
+        const dia = Math.max(DEFAULTS.minCanopyDragM, Math.round((2 * dist(pl.pos, w)) / inch) * inch);
+        s.update(p => { const q = p.plants.find(x => x.id === d.id); if (q) { q.targetCanopyDiameterM = dia; delete q.prunedToFit; } }, { history: false });
+        break;
+      }
       case 'anchor': {
         if (!d.moved) {
           d.moved = true; s.checkpoint();
@@ -608,6 +626,7 @@ export function Canvas() {
     const d = drag.current;
     drag.current = null;
     if (!d) return;
+    if (d.type === 'canopy') { setCanopyDrag(null); if (d.moved) useStore.setState({ dragging: false }); return; }
     if (d.type === 'move') {
       if (d.moved && e.shiftKey && d.orig.size === 1) {
         // Shift on release: snap to the nearest spot that satisfies all hard rules
@@ -819,7 +838,7 @@ export function Canvas() {
           stroke={bad ? 'none' : heatOn && !existing ? GRAY_STROKE : st.stroke} strokeOpacity={heatOn && !existing ? 0.9 : st.strokeOpacity} strokeWidth={sw(2)}
           strokeDasharray={existing ? `${sw(6)} ${sw(3)}` : undefined} data-existing={existing ? 'true' : undefined} />
         {bad && <circle className="violation" cx={pl.pos.x} cy={pl.pos.y} r={r} fill="none" stroke={RED} strokeWidth={sw(2.5)} pathLength={48} strokeDasharray="2 2" />}
-        {isSel(pl.id) && !ghost && <circle cx={pl.pos.x} cy={pl.pos.y} r={r + sw(4)} fill="none" stroke={SEL} strokeWidth={sw(1.5)} />}
+        {isSel(pl.id) && !ghost && <circle cx={pl.pos.x} cy={pl.pos.y} r={r + sw(4)} fill={SEL} fillOpacity={0.08} stroke={SEL} strokeWidth={sw(1.5)} />}
         <circle cx={pl.pos.x} cy={pl.pos.y} r={Math.max(sw(2.5), 0.08)} fill="#5b4632" />
         <Px x={pl.pos.x} y={pl.pos.y}>
           {existing ? <ExistingFoliageIcon size={icon} /> : <image href={speciesIcon(sp)} x={-icon / 2} y={-icon / 2} width={icon} height={icon} />}
@@ -836,6 +855,20 @@ export function Canvas() {
               {formatCanopy(pl.targetCanopyDiameterM)}
             </text>
           </Px>
+        )}
+        {!ghost && tool === 'select' && selection.length === 1 && selection[0] === pl.id && !previewing && (
+          <g data-testid="canopy-handle">
+            <circle cx={pl.pos.x + r + sw(4)} cy={pl.pos.y} r={sw(10)} fill="transparent" data-canopy={pl.id} style={{ cursor: 'ew-resize' }} />
+            <circle cx={pl.pos.x + r + sw(4)} cy={pl.pos.y} r={sw(6)} fill="#fff" stroke={SEL} strokeWidth={sw(1.5)} pointerEvents="none" />
+            {canopyDrag?.id === pl.id && (
+              <Px x={pl.pos.x + r} y={pl.pos.y}>
+                <g transform="translate(18 -30)" pointerEvents="none" data-testid="canopy-readout">
+                  <rect x={0} y={0} rx={12} width={170} height={24} fill="#18181b" />
+                  <text x={10} y={16} fontSize={12} fill="#fafafa">{formatCanopy(pl.targetCanopyDiameterM)}<tspan fill="#a1a1aa">{`  was ${formatFeet(canopyDrag.was, 1)}`}</tspan></text>
+                </g>
+              </Px>
+            )}
+          </g>
         )}
       </g>
     );
@@ -980,6 +1013,12 @@ export function Canvas() {
       <svg
         ref={svgRef} width={size.w} height={size.h} data-testid="plan" style={{ cursor: cursorCss }}
         onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp}
+        onContextMenu={e => {
+          // right-click (or long-press): select what is under the pointer, then the menu (CanvasMenu) acts on it
+          const id = (e.target as Element).closest('[data-id]')?.getAttribute('data-id') ?? null;
+          if (id && !selection.includes(id)) useStore.setState({ selection: [id], selAnchor: null });
+          else if (!id) useStore.setState({ selection: [], selAnchor: null });
+        }}
         onPointerLeave={() => { if (!drag.current && !s.ghostSpecies) setCursor(null); }}
       >
         <g transform={`translate(${size.w / 2} ${size.h / 2}) rotate(${rot}) scale(${scale} ${-scale}) translate(${-view.cx} ${-view.cy})`}>

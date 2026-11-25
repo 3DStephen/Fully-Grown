@@ -21,6 +21,11 @@ async function drawRect(page: Page, tool: string, x0: number, y0: number, x1: nu
   await page.keyboard.press('Enter');
 }
 async function dragFromPalette(page: Page, species: string, xFt: number, yFt: number) {
+  // the plant tray opens from Plants on the tool rail
+  if (!(await page.evaluate(() => (window as any).__store.getState().trayOpen))) await page.getByTestId('plants-open').click();
+  await expect(page.getByTestId(`palette-${species}`)).toBeVisible();
+  await page.waitForTimeout(250); // tray slide-in
+  await page.getByTestId(`palette-${species}`).scrollIntoViewIfNeeded();
   const card = (await page.getByTestId(`palette-${species}`).boundingBox())!;
   await page.mouse.move(card.x + 20, card.y + 15);
   await page.mouse.down();
@@ -87,7 +92,7 @@ test('draw a lot, place plants, see rules, sun, optimizer and export', async ({ 
   await page.getByTestId('heatmap-toggle').click();
   await expect(page.getByTestId('sun-status')).toContainText('Sun ready', { timeout: 60_000 });
   await expect(page.getByTestId('sun-table')).toContainText('Reed Avocado');
-  await expect(page.getByTestId('legend')).toContainText('h/day');
+  await expect(page.getByTestId('legend')).toContainText('hours per day');
   await page.getByTestId('scrub-check').check();
   await expect(page.getByTestId('shadows')).toBeVisible();
 
@@ -204,6 +209,8 @@ test('editing: move, duplicate, snap-to-valid, points, measure, compass, backgro
   await page.getByTestId('bg-input').setInputFiles({ name: 'yard.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });
   await expect(page.getByTestId('align-bar')).toContainText('point 1 of 2');
   const bg0 = (await state(page)).background.transform;
+  // zoom out so both reference points sit clear of the floating bars
+  await page.evaluate(() => { const st = (window as any).__store; const v = st.getState().view; st.setState({ view: { ...v, scale: v.scale * 0.6 } }); });
   const imgPt = (u: number, v: number) => ({ x: ftOf(bg0.offset.x + bg0.scale * u), y: ftOf(bg0.offset.y - bg0.scale * v) });
   let q = imgPt(50, 52); await click(page, q.x, q.y);
   q = imgPt(350, 52); await click(page, q.x, q.y);
@@ -321,6 +328,7 @@ test('gap fill, muted warnings, size labels and arrow-key panning', async ({ pag
   await expect(page.locator('[data-badge="chill"]')).toHaveCount(0);
   await expect(page.getByTestId('muted-chill')).toBeVisible();
   await page.keyboard.press('Escape');
+  await page.getByTestId('file-menu').click();
   await page.getByTestId('settings-open').click();
   await expect(page.getByTestId('muted-list')).toContainText('Chill hours — all Flora Gold Apricot');
   await page.getByTestId('settings-close').click();
@@ -372,6 +380,7 @@ test('user-defined plant, gray plants under the heatmap, grape vine label', asyn
   await drawRect(page, 'zone', 0, 0, 70, 50);
 
   // define a plant
+  if (!(await page.getByTestId('new-plant').isVisible())) await page.getByTestId('plants-open').click();
   await page.getByTestId('new-plant').click();
   await page.getByTestId('cp-name').fill('Persimmon');
   await page.getByTestId('cp-width').fill(`14'`);
@@ -603,6 +612,7 @@ test('terrain tool: draw a face, extrude an edge 23°, ground setting, objects l
   await page.evaluate((id: string) => (window as any).__store.setState({ selection: [id], selAnchor: null, panel: 'properties' }), tree);
   const base = page.getByTestId('base-elevation');
   await expect(base).toHaveAttribute('placeholder', /ground/);
+  await base.scrollIntoViewIfNeeded(); // the Details panel scrolls inside its floating card
   const bb = (await base.boundingBox())!;
   await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2);
   await page.mouse.down();
@@ -615,11 +625,11 @@ test('terrain tool: draw a face, extrude an edge 23°, ground setting, objects l
   await expect(page.getByTestId('objects-panel')).toContainText('Ground shapes (2)');
   await page.getByTestId(`obj-3d-${tree}`).click();
   expect((await state(page)).plants[0].hidden3d).toBe(true);
-  // hide zones view option
-  await page.getByTestId('tab-layers').click();
+  // hide zones view option (Layers is still open: its button toggles it)
   await page.getByTestId('toggle-showZones').uncheck();
   await expect(page.locator('[data-kind="zone"]')).toHaveCount(0);
   // 3D Terrain view shows the terrain; switching away and back keeps the camera
+  await page.getByTestId('view-3d').click();
   await page.getByTestId('view-3d-terrain').click();
   await expect(page.getByTestId('view3d')).toContainText('3D Terrain');
   await expect.poll(() => page.evaluate(() => !!(window as any).__view3d)).toBe(true);

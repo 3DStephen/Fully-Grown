@@ -51,6 +51,10 @@ export interface AppState {
   areaType: AreaType; pathStyle: PathStyle; pathWidthM: number;
   panel: Panel;                     // right-panel tab
   settingsOpen: boolean;            // ⚙ Settings dialog
+  /** Details panel: 'auto' opens on selection and closes on deselect, 'closed' stays shut until asked, 'pinned' stays open */
+  inspector: 'auto' | 'closed' | 'pinned';
+  /** the plant tray (Plants on the tool rail) is open */
+  trayOpen: boolean;
   sheetOpen: boolean;               // phone layout: the details sheet is expanded
   showGrid: boolean; showLabels: boolean; showBackground: boolean; showHeatmap: boolean; showSunPath: boolean; heatmapOpacity: number;
   /** heatmap shows sun on the ground everywhere (default) or on tree canopies where trees stand */
@@ -102,7 +106,7 @@ export const useStore = create<AppState>()(set => ({
   project: newProject(), past: [], future: [], revision: 0, fileName: 'garden.plants',
   tool: 'select', selection: [], selAnchor: null,
   areaType: 'lawn', pathStyle: 'gravel', pathWidthM: DEFAULTS.pathWidthM,
-  panel: 'properties', settingsOpen: false, sheetOpen: true,
+  panel: 'properties', settingsOpen: false, inspector: 'auto', trayOpen: false, sheetOpen: true,
   showGrid: true, showLabels: true, showBackground: true, showHeatmap: false, showSunPath: true, heatmapOpacity: 0.7,
   view: { cx: 0, cy: 0, scale: 20, rot: savedRotation() }, fitRequest: 0,
   viewMode: '2d', shade3d: 'color', plantModels3d: false, pictureJob: null, pictureBusy: null, studioOpen: false, studioPick: null, ground3d: 'scan', cam3d: null, showZones: true, ground: null, scanTop: null,
