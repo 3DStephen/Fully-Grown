@@ -17,6 +17,9 @@ if not exist node_modules (
   if errorlevel 1 ( pause & exit /b 1 )
 )
 
+rem Show which version (git branch) is about to run, e.g. main or a PR branch.
+for /f "delims=" %%b in ('git branch --show-current 2^>nul') do echo Running version: %%b
+
 rem --open: Vite opens the app in your default browser once the server is ready.
 call npm run dev -- --open
 pause
