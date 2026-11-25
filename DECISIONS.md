@@ -209,3 +209,7 @@ Built while the owner was generating the first test splat; nothing here was run 
 - **One seed by default (1)** for every picture, for consistency across a set.
 - **Repairs go to the Final layer only**; "AI, as returned" is never edited, so the raw / final comparison stays honest. Running the AI pass again discards repairs.
 - **Trust map is not used in the studio yet:** with a plain 3D base no pixel is "kept", so Final = AI + repairs. The kept-pixel switch (`viewOf(..., 'discarded')`) applies once matched photos exist.
+
+## Garden area size stats, Windows launcher (2026-11-25)
+- **Zone Details show width/height (bounds), perimeter and area.** Bounds are along the plan's x/y axes, not the display rotation (rotation is display-only) and not the oriented size used on Lawn & beds labels. Computed from the flattened outline (`outlineStats` in geometry.ts); area via `formatArea` in units.ts (rounded sq ft).
+- **`Start Fully Grown.bat`** at the project root: `npm install` if `node_modules` is missing, then `npm run dev -- --open` (Vite opens the browser when ready, on whatever port it got). `.gitattributes` keeps .bat files CRLF so cmd.exe parses them.

@@ -1,14 +1,14 @@
 // Copyright 2026 Stephen Phillips. Licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE).
 import { useMemo, useState } from 'react';
-import { PLANTED_AREAS, type AnyObject, type AreaType, type PathStyle, type Plant, type Project, type SunReq } from '../types';
+import { PLANTED_AREAS, type AnyObject, type AreaType, type PathStyle, type PenPath, type Plant, type Project, type SunReq } from '../types';
 import { useDisplayProject, useStore } from '../store';
 import { GRAPE, SPECIES_MAP, TREE_SPECIES } from '../data';
 import { findObject, removeObjects, resolvedStyle } from '../lib/factory';
-import { dist } from '../lib/geometry';
+import { dist, flattenPath, outlineStats } from '../lib/geometry';
 import { plantHeight, speciesName } from '../lib/plants';
 import { evaluateRules } from '../lib/rules';
 import { actualVineSpacing, isStraightTrellis, trellisLength, vinePositions } from '../lib/trellis';
-import { formatFeet, formatLength, toFt, ft } from '../lib/units';
+import { formatArea, formatFeet, formatLength, toFt, ft } from '../lib/units';
 import { computeWarnings, isMuted, MUTABLE_WARNINGS, WARNING_NAMES } from '../lib/warnings';
 import { muteWarning, unmuteWarning } from '../lib/mute';
 import { LenInput, NumInput, Row, Section, Toggle } from './inputs';
@@ -20,6 +20,19 @@ import { newTerrainFace } from '../lib/factory';
 import { GettingStarted } from './GettingStarted';
 
 type Mut<T> = (fn: (o: T) => void) => void;
+
+/** Read-only size of a planting zone: plan-axis bounds, perimeter and interior area. */
+function ZoneStats({ path }: { path: PenPath }) {
+  const st = useMemo(() => outlineStats(flattenPath(path)), [path]);
+  return (
+    <div className="zone-stats" data-testid="zone-stats">
+      <Row label="Width (bounds)" title="Left-to-right extent on the plan"><span data-testid="zone-width">{formatLength(st.width)}</span></Row>
+      <Row label="Height (bounds)" title="Bottom-to-top extent on the plan"><span data-testid="zone-height">{formatLength(st.height)}</span></Row>
+      <Row label="Perimeter"><span data-testid="zone-perimeter">{formatLength(st.perimeter)}</span></Row>
+      <Row label="Area"><span data-testid="zone-area">{formatArea(st.area)}</span></Row>
+    </div>
+  );
+}
 
 /** Plain-language names (DESIGN.md). */
 export const KIND_NAMES: Record<AnyObject['kind'], string> = { plant: 'Tree', zone: 'Garden area', structure: 'Building', area: 'Lawn & beds', path: 'Path', trellis: 'Grape row', terrain: 'Ground shape' };
@@ -134,6 +147,7 @@ export function Properties() {
       {o.kind === 'area' && o.generatedBy && (
         <div className="note" data-testid="generated-note">Created by "Fill gaps". Refilling replaces it. <button className="link" onClick={() => mut(t => { if (t.kind === 'area') delete t.generatedBy; })}>Keep as my own</button></div>
       )}
+      {o.kind === 'zone' && <ZoneStats path={o.path} />}
       {(o.kind === 'zone' || o.kind === 'area') && <Toggle label="Follow the 3D scan surface" testId="conform-model" title="Off (default): straight lines between the points, so tree canopies or roofs in the scan under the area don't count as ground. On: the area drapes over the scan or terrain." checked={!!o.conformToModel} onChange={c => mut(t => { if (t.kind === 'zone' || t.kind === 'area') t.conformToModel = c; })} />}
       {o.kind === 'zone' && <Toggle label="Ignore spacing rules" testId="ignore-spacing" title="Plants and vine rows inside this zone get no gap, setback, overhang or clearance checks (dense plantings)." checked={!!o.ignoreSpacing} onChange={c => mut(t => { if (t.kind === 'zone') { if (c) t.ignoreSpacing = true; else delete t.ignoreSpacing; } })} />}
       {o.kind === 'zone' && <div className="note">Trees must have their trunk inside a planting zone. Setback and overhang are measured from the outline of all zones together. Optimizer counts and priorities for this zone are in the Optimizer panel.</div>}

@@ -85,3 +85,14 @@ describe('trellis vines', () => {
     expect(vinePositions(mk(4))[0].pos.x).toBeCloseTo(ft(2));
   });
 });
+
+describe('outlineStats (zone details)', () => {
+  it('gives bounds, perimeter and area of a 10 m x 4 m rectangle', async () => {
+    const { outlineStats } = await import('../src/lib/geometry');
+    const { formatArea } = await import('../src/lib/units');
+    const s = outlineStats(flattenPath(rectPath(0, 0, 10, 4)));
+    expect(s.width).toBeCloseTo(10); expect(s.height).toBeCloseTo(4);
+    expect(s.perimeter).toBeCloseTo(28); expect(s.area).toBeCloseTo(40);
+    expect(formatArea(40)).toBe('431 sq ft');
+  });
+});

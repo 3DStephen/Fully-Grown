@@ -42,6 +42,12 @@ test('draw a lot, place plants, see rules, sun, optimizer and export', async ({ 
   // planting zone 100 × 80 ft, a structure, a lawn, a gravel path and a trellis
   await drawRect(page, 'zone', 0, 0, 100, 80);
   expect((await state(page)).zones[0].path.anchors).toHaveLength(4);
+  await page.evaluate(() => { const s = (window as any).__store; s.setState({ selection: [s.getState().project.zones[0].id] }); });
+  await expect(page.getByTestId('zone-width')).toHaveText(`100' 0"`);
+  await expect(page.getByTestId('zone-height')).toHaveText(`80' 0"`);
+  await expect(page.getByTestId('zone-perimeter')).toHaveText(`360' 0"`);
+  await expect(page.getByTestId('zone-area')).toHaveText('8,000 sq ft');
+  await page.screenshot({ path: process.env.ZONE_SHOT ?? 'test-results/zone-stats.png' });
   await drawRect(page, 'structure', 40, 50, 70, 70);
   await page.getByTestId('tool-area').click();
   await page.getByTestId('area-type').selectOption('flowerBed');
