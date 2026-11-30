@@ -11,10 +11,11 @@ npm install
 npm run dev
 ```
 
-Then open the address it prints (normally http://localhost:5173).
+Then open the address it prints (normally http://localhost:5173). The app makes no network requests while running.
 
 On Windows you can instead double-click **`Start Fully Grown.bat`** in the project folder: it installs packages on first run, starts the server and opens the app in your browser. Close its window to stop the server.
- The app makes no network requests while running.
+
+To try the newest pull request instead, double-click **`Test Latest PR.bat`**. It needs the [GitHub CLI](https://cli.github.com) (run `gh auth login` once). It stops without changing anything if you have uncommitted edits, switches to the most recently updated open PR, runs `npm install` only if that PR changed the packages, then starts the app. Go back with `git checkout main`; `Start Fully Grown.bat` shows which version it is running.
 
 ## Other commands
 
