@@ -32,7 +32,14 @@ export function SunPanel() {
 
   return (
     <div className="panel" data-testid="sun-panel">
-      <h3>Sun &amp; shade</h3>
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <span className="text-[13px] text-fg-2">Sun map on the plan</span>
+        <button role="switch" aria-checked={s.showHeatmap} data-testid="heatmap-toggle" title="Hours of direct sun on the ground"
+          onClick={() => useStore.setState({ showHeatmap: !s.showHeatmap })}
+          className={`ui relative h-[22px] w-[38px] shrink-0 cursor-pointer rounded-full transition-colors ${s.showHeatmap ? 'bg-accent' : 'bg-line-2'}`}>
+          <span className={`absolute top-[3px] h-4 w-4 rounded-full bg-white shadow transition-[left] duration-150 ${s.showHeatmap ? 'left-[19px]' : 'left-[3px]'}`} />
+        </button>
+      </div>
       <div className="note" data-testid="sun-status">{status}</div>
       <fieldset>
         <legend>Analysis period</legend>

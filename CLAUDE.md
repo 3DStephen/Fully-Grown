@@ -2,7 +2,7 @@
 
 Local single-user web app for planning a home orchard: draw planting zones, structures, areas, paths and grape vine rows; place fruit trees; live spacing rules, sun heatmap (with terrain shadows), layout optimizer, 3D viewer, site scan import, simple terrain modeler, JSON export.
 
-**Read in this order:** `DESIGN.md` (the interface: names, layout, select-then-move) → `SPEC.md` (what the app does, v2.4 = as built) → this file (how to work here) → `DECISIONS.md` (why things are the way they are; append to it).
+**Read in this order:** `DESIGN.md` (the interface: names, layout, select-then-move, tokens, stack; `DESIGN_old.md` is the previous version) → `SPEC.md` (what the app does, v2.4 = as built) → this file (how to work here) → `DECISIONS.md` (why things are the way they are; append to it).
 
 ## Owner
 Stephen. Fairly new to software engineering: explain unfamiliar tech briefly, keep answers concise and direct, no flattery. He uses the app on Windows; project lives at `D:\Vibe Coding\FullyGrown`. No git yet.
@@ -17,7 +17,7 @@ npm run typecheck   # tsc --noEmit
 npm run build       # typecheck + production build
 npm run fetch-site  # regenerate src/data/site.json (needs network + scripts/site.config.json)
 ```
-Node 20.19+ / 22.12+. Stack: Vite 8, React 19, TypeScript strict, Zustand 5 + Immer, three.js via @react-three/fiber (3D view, lazy-loaded).
+Node 20.19+ / 22.12+. Stack: Vite 8, React 19, TypeScript strict, Zustand 5 + Immer, Tailwind v4 + Radix (`radix-ui`) + Motion + Lucide for the UI, three.js via @react-three/fiber (3D view, lazy-loaded).
 
 ## File map
 ```
@@ -72,7 +72,7 @@ scripts/                fetch-site-climate.ts (site.config.json is git-ignored: 
 - **Rule tolerance:** rules pass within 1 mm (`EPS = 1e-3` in rules.ts); messages show feet to 2 decimals. A single zone uses its raw polygon (union rounding caused false violations).
 - **Labels:** tree labels are the common name with no numbers ("Reed Avocado", "Grape Vine").
 - **Names and interaction:** use the DESIGN.md vocabulary in the UI (Garden area, Building, Lawn & beds, Grape row, Ground shape, Arrange, Keep in place, Already planted); code keeps the old type names (zone, structure, area, trellis, terrain, optimizer). Selecting and moving must stay identical in Plan and 3D: press selects, drag moves only selected things.
-- **New controls:** essentials visible, the rest in a `Section`; on/off = `Toggle`; keep `data-testid`s stable (e2e relies on them).
+- **New controls:** build with Tailwind utilities and the `components/ui/` pieces (`Btn`, `Segmented`, `Surface`, `Tip`, menus); colors only through the tokens in `styles.css` (`bg-surface`, `text-fg-2`, `bg-accent` …). Essentials visible, the rest in a `Section`; on/off = `Toggle`; keep `data-testid`s stable (e2e relies on them).
 - **Number inputs:** use `LenInput` / `NumInput` from `inputs.tsx` (they have drag-to-adjust built in); pass a sensible `step`.
 - **UI stability:** the owner notices controls that move. Keep summaries/labels constant-size; reserve space for conditional links/checkboxes instead of inserting them.
 - Existing foliage (`ignoreRules`) is skipped by every rule on itself but is an obstacle for everything else.

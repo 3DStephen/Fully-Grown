@@ -1,7 +1,11 @@
 // Copyright 2026 Stephen Phillips. Licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE).
 import { useEffect, useRef, useState } from 'react';
 import { setViewMode, useStore } from '../store';
-import { Icon } from './icons';
+import { DropdownMenu } from 'radix-ui';
+import { ChevronDown, Download, FilePlus, FolderOpen, History, Image as ImageIcon, Save, Settings, Sprout, Upload } from 'lucide-react';
+import { Btn, Segmented } from './ui/Button';
+import { DItem, DLabel, DSep, MENU_CONTENT } from './ui/Menu';
+import { getTheme, setTheme, type ThemeChoice } from './ui/theme';
 import { SPECIES_MAP } from '../data';
 import { buildExport, type ExportPreset } from '../lib/export';
 import { newProject } from '../lib/factory';
@@ -65,7 +69,6 @@ export async function importBackground(file: File | undefined) {
 
 export function TopBar() {
   const s = useStore();
-  const [menu, setMenu] = useState(false);
   const [dialog, setDialog] = useState<'export' | 'restore' | null>(null);
   const openRef = useRef<HTMLInputElement>(null);
   const bgRef = useRef<HTMLInputElement>(null);
@@ -86,48 +89,58 @@ export function TopBar() {
       s.loadProject(project, background, f.name);
     } catch (e) { window.alert(`Could not open file: ${(e as Error).message}`); }
   };
-  const item = (label: string, fn: () => void, testId?: string) => <button data-testid={testId} onClick={() => { setMenu(false); fn(); }}>{label}</button>;
+  const [theme, setThemeState] = useState<ThemeChoice>(getTheme());
+  const pickTheme = (t: ThemeChoice) => { setTheme(t); setThemeState(t); };
+  const name = s.fileName.replace(/\.plants$/, '');
 
   return (
-    <div className="topbar">
-      <span className="brand"><Icon name="leaf" size={22} /><b>Orchard Planner</b></span>
-      <span className="file" title="Project file">{s.fileName.replace(/\.plants$/, '')}</span>
-      <span className="grow" />
-      <span className="seg views" role="tablist" aria-label="View">
-        <button className={s.viewMode === '2d' ? 'on' : ''} data-testid="view-2d" title="Plan from above" onClick={() => setViewMode('2d')}>Plan</button>
-        <button className={s.viewMode === '3d' && s.ground3d === 'scan' ? 'on' : ''} data-testid="view-3d" title="3D on the imported site scan" onClick={() => setViewMode('scan')}>3D Scan</button>
-        <button className={s.viewMode === '3d' && s.ground3d === 'terrain' ? 'on' : ''} data-testid="view-3d-terrain" title="3D on your ground shapes" onClick={() => setViewMode('terrain')}>3D Terrain</button>
-      </span>
-      <button className={`heat-btn ${s.showHeatmap ? 'on' : ''}`} aria-pressed={s.showHeatmap} data-testid="heatmap-toggle"
-        title={s.showHeatmap ? 'Hide the sun map' : 'Show the sun map: hours of direct sun on the ground'}
-        onClick={() => useStore.setState({ showHeatmap: !s.showHeatmap })}><Icon name="sun" size={18} /> Sun map</button>
-      <span className="grow" />
-      <button className="icon-btn" onClick={s.undo} disabled={!s.past.length} title="Undo (Ctrl+Z)" data-testid="undo"><Icon name="undo" /></button>
-      <button className="icon-btn" onClick={s.redo} disabled={!s.future.length} title="Redo (Ctrl+Shift+Z)" data-testid="redo"><Icon name="redo" /></button>
-      <button className="icon-btn" onClick={() => useStore.setState({ fitRequest: s.fitRequest + 1 })} title="Show everything (F)" data-testid="fit"><Icon name="fit" /></button>
-      <button className="icon-btn" onClick={() => useStore.setState({ settingsOpen: true })} title="Settings: spacing rules, snapping, location" data-testid="settings-open"><Icon name="gear" /></button>
-      <div className="menu">
-        <button className="icon-btn" data-testid="file-menu" title="File" onClick={() => setMenu(!menu)}><Icon name="menu" /></button>
-        {menu && (
-          <div className="dropdown right" onMouseLeave={() => setMenu(false)}>
-            {item('New garden', () => { if (window.confirm('Start a new garden? Unsaved changes stay in the autosave backups.')) { fileHandle = null; s.loadProject(newProject(), null, 'garden.plants'); } })}
-            {item('Open…', () => openRef.current?.click())}
-            {item('Save', () => void saveProject(false), 'menu-save')}
-            {item('Save as…', () => void saveProject(true))}
-            <hr />
-            {item('Export for 3D apps…', () => setDialog('export'), 'menu-export')}
-            {item('Background photo…', () => bgRef.current?.click())}
-            <hr />
-            {item('Restore a backup…', () => setDialog('restore'))}
-          </div>
-        )}
+    <header className="relative z-30 flex h-12 shrink-0 items-center justify-between gap-2 border-b border-line bg-surface px-3">
+      <DropdownMenu.Root>
+        <DropdownMenu.Trigger asChild>
+          <button className="ui flex h-9 min-w-0 cursor-pointer items-center gap-2 rounded-ctl px-2.5 font-medium text-fg hover:bg-muted active:scale-[.97] data-[state=open]:bg-muted" data-testid="file-menu" title="Project: open, save, export, settings">
+            <Sprout size={20} strokeWidth={1.5} className="shrink-0 text-accent" aria-hidden="true" />
+            <span className="truncate" data-testid="project-name">{name}</span>
+            <ChevronDown size={16} strokeWidth={1.5} className="shrink-0 text-fg-3" aria-hidden="true" />
+          </button>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Portal>
+          <DropdownMenu.Content align="start" sideOffset={6} className={MENU_CONTENT}>
+            <DLabel>Fully Grown</DLabel>
+            <DItem icon={<FilePlus size={16} />} onSelect={() => { if (window.confirm('Start a new garden? Unsaved changes stay in the autosave backups.')) { fileHandle = null; s.loadProject(newProject(), null, 'garden.plants'); } }}>New garden</DItem>
+            <DItem icon={<FolderOpen size={16} />} onSelect={() => openRef.current?.click()}>Open…</DItem>
+            <DItem icon={<Save size={16} />} shortcut="Ctrl S" onSelect={() => void saveProject(false)} testId="menu-save">Save</DItem>
+            <DItem shortcut="Ctrl ⇧ S" onSelect={() => void saveProject(true)}>Save as…</DItem>
+            <DSep />
+            <DItem icon={<Download size={16} />} onSelect={() => setDialog('export')} testId="menu-export">Export for 3D apps…</DItem>
+            <DItem icon={<ImageIcon size={16} />} onSelect={() => bgRef.current?.click()}>Background photo…</DItem>
+            <DItem icon={<History size={16} />} onSelect={() => setDialog('restore')}>Restore a backup…</DItem>
+            <DSep />
+            <DItem icon={<Settings size={16} />} onSelect={() => useStore.setState({ settingsOpen: true })} testId="settings-open">Settings: spacing, snapping, location</DItem>
+            <DSep />
+            <DLabel>Theme</DLabel>
+            {(['light', 'dark', 'system'] as ThemeChoice[]).map(t => (
+              <DItem key={t} checked={theme === t} onSelect={() => pickTheme(t)} testId={`theme-${t}`}>{t === 'system' ? 'Match computer' : t === 'light' ? 'Light' : 'Dark'}</DItem>
+            ))}
+          </DropdownMenu.Content>
+        </DropdownMenu.Portal>
+      </DropdownMenu.Root>
+
+      <div className="absolute left-1/2 -translate-x-1/2">
+        <Segmented label="View" value={s.viewMode} onChange={v => setViewMode(v === '2d' ? '2d' : s.ground3d)}
+          options={[{ value: '2d', label: '2D', testId: 'view-2d', tip: 'Plan from above (Tab)' }, { value: '3d', label: '3D', testId: 'view-3d', tip: 'Walk around it in 3D (Tab)' }]} />
+      </div>
+
+      <div className="flex items-center gap-2">
+        <Btn variant="primary" size="md" onClick={() => setDialog('export')} data-testid="export-open" tip="Export the layout as JSON for Unreal or three.js">
+          <Upload size={16} strokeWidth={1.5} aria-hidden="true" /><span className="max-sm:hidden">Export</span>
+        </Btn>
       </div>
 
       <input ref={openRef} type="file" accept=".plants,.zip" hidden data-testid="open-input" onChange={e => { void open(e.target.files?.[0]); e.target.value = ''; }} />
       <input ref={bgRef} type="file" accept="image/png,image/jpeg" hidden data-testid="bg-input" onChange={e => { void importBackground(e.target.files?.[0]); e.target.value = ''; }} />
       {dialog === 'export' && <ExportDialog onClose={() => setDialog(null)} />}
       {dialog === 'restore' && <RestoreDialog onClose={() => setDialog(null)} />}
-    </div>
+    </header>
   );
 }
 

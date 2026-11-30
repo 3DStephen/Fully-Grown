@@ -3,6 +3,8 @@
 import { ft } from './units';
 
 export const DEFAULTS = {
+  /** smallest canopy the edge handle can drag a tree down to (m) */
+  minCanopyDragM: 0.3,
   globalGapM: ft(8),
   trellisGapM: ft(8),                // tree canopy edge to vine foliage edge
   vineEdgeClearanceM: ft(3),         // vine wire (trunks/posts) to the planting zone outline; foliage doesn't count

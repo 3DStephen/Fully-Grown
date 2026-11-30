@@ -3,6 +3,8 @@ import { setPanel, useStore } from '../store';
 import { polygonArea } from '../lib/geometry';
 import { flattenPath } from '../lib/geometry';
 import { Icon } from './icons';
+import { motion } from 'motion/react';
+import { Surface } from './ui/Button';
 
 /** Shown in Details when nothing is selected: the next step, then a short summary of the garden (DESIGN.md §1). */
 export function GettingStarted() {
@@ -43,5 +45,33 @@ export function GettingStarted() {
       </div>
       <button className="wide" data-testid="open-settings" onClick={() => useStore.setState({ settingsOpen: true })}><Icon name="gear" size={18} /> Spacing rules, location & more</button>
     </div>
+  );
+}
+
+/** Top-left progress chip: "3 of 5 basics". Click opens the checklist; after the last step it celebrates once and goes. */
+export function BasicsChip() {
+  const s = useStore();
+  const p = s.project;
+  const done = [!!p.background || !!p.model, p.zones.length > 0, p.plants.length > 0, s.showHeatmap && !!s.sun, !!s.opt.layouts].filter(Boolean).length;
+  let celebrated = false;
+  try { celebrated = localStorage.getItem('fully-grown:basics-done') === '1'; } catch { /* no storage: show it */ }
+  if (done === 5) {
+    if (!celebrated) { try { localStorage.setItem('fully-grown:basics-done', '1'); } catch { /* ignore */ } }
+    if (celebrated) return null;
+  }
+  const open = () => useStore.setState({ panel: 'properties', inspector: 'pinned', selection: [] });
+  return (
+    <Surface className="pointer-events-auto">
+      <button className="ui flex h-10 cursor-pointer items-center gap-2.5 rounded-panel px-3.5 text-[13px] text-fg-2 hover:text-fg active:scale-[.97]" onClick={open} data-testid="basics-chip"
+        title="Getting started: the five basics">
+        <span className="flex gap-[3px]">
+          {[0, 1, 2, 3, 4].map(i => (
+            <motion.span key={i} className="h-1 w-3.5 rounded-full" initial={false}
+              animate={{ backgroundColor: i < done ? 'var(--accent)' : 'var(--line)', scale: i === done - 1 ? [1, 1.25, 1] : 1 }} transition={{ type: 'spring', stiffness: 400, damping: 20 }} />
+          ))}
+        </span>
+        {done === 5 ? 'Basics done. Nice work!' : `${done} of 5 basics`}
+      </button>
+    </Surface>
   );
 }

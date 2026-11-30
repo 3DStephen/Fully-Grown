@@ -61,6 +61,7 @@ A local, single-user web app for planning a home orchard/garden. The owner draws
 - **Heavy compute:** Web Workers via `comlink` (`src/workers/`): sun analysis and optimizer.
 - **Persistence:** IndexedDB (`idb-keyval`) autosave; `jszip` for `.plants` files.
 - **Tests:** Vitest (`tests/`) and Playwright (`e2e/`).
+- **UI:** Tailwind v4 (`@tailwindcss/vite`), Radix primitives (`radix-ui`) wrapped shadcn-style in `src/components/ui/`, Motion (`motion`), Lucide icons (`lucide-react`), Inter + JetBrains Mono bundled via `@fontsource-variable` (no font fetched from the web). Tokens in `src/styles.css`; older panel rules sit in a `legacy` CSS layer that utilities override.
 - **3D:** `three` via `@react-three/fiber` (+ `@react-three/drei` for OrbitControls and fat lines). Model loaders (`FBXLoader`, `GLTFLoader`) are imported on demand. The sun analysis needs no renderer.
 
 ---
@@ -212,14 +213,20 @@ Red (`#E03131`) dashed outline that slowly rotates (~1 rev / 4 s; static with `p
 **Number boxes** (lengths and plain numbers, everywhere, including blank override boxes, which start from the value in effect): press and drag left/right inside the box to adjust (2 px per step; lengths ½ in per step by default, site model position 1 in; Shift ×10, Alt ×0.1). A press without movement focuses the box with its text selected for typing. A drag is one undo step and the sun heatmap waits until release. The site model's rotation also has a slider.
 
 
-### 8.1 Layout
-- **Top bar:** File (New, Open, Save, Save As, Export JSON, Import background, Restore backup), Undo/Redo, Fit.
-- **Left:** tools, then the plant palette (cards with icon, common name, canopy size; drag onto the plan; "+ New plant…").
-- **Option bar** above the plan: tool options (area type, path style/width) and hints; background alignment prompts.
-- **Layout (DESIGN.md):** top bar (name, file, **Plan | 3D Scan | 3D Terrain**, undo, redo, show everything, ⚙ Settings, ☰ file menu) · left **Add** rail (Select, Draw tools, Measure, then the tree list) · centre: hint strip + plan / 3D · right inspector with tabs **Details · Layers · Sun · Arrange**. Under 760 px wide the Add rail becomes a bottom tool bar and the inspector a foldable bottom sheet.
+### 8.1 Layout (v2.5, see DESIGN.md §4)
+- **Top bar (48 px):** Project menu (name ▾: New, Open, Save, Save as, Export for 3D apps, Background photo, Restore a backup, Settings, Theme light/dark/match computer) · **2D | 3D** (Tab or ` switches) · **Export**.
+- **The plan or 3D view fills the rest; everything else floats over it.** Left: tool rail (Select, Garden area, Building, Lawn & beds, Path, Grape row, Ground shape, Measure, Plants). Plants opens the **plant tray** (search, cards with icon, name, canopy; "Add your own plant"); pressing a tree closes the tray and starts placing it.
+- **Bottom toolbar:** Undo, Redo · lenses **Sun** and **Arrange** · **Layers** · zoom out/in, Show everything (F). A lens button opens its panel on the right; pressing it again closes it.
+- **Right panel (dock):** Details for the selection (opens on selection, closes on deselect; pin keeps it open and shows "Your garden"; ✕ keeps it shut until Details is pressed), or Sun, Arrange or Layers.
+- **Context bar** above the selection (top center in 3D): name, kind, status (Looks good / Needs attention), Keep in place, Duplicate, Delete, Details. Hidden while dragging, drawing or placing a tree.
+- **Right-click menu** on the plan (long-press on touch; selects what is under the pointer first): Details, Duplicate, Keep in place, Already planted, Hide in 3D, Delete; on empty ground Add a tree, Check the sun, Show everything, Settings.
+- **Hint pill** (top center) for the active tool: what to do, plus lawn/bed kind and path style/width; background alignment prompts. Nothing while just selecting.
+- **Top left:** "n of 5 basics" progress chip in 2D (opens Your garden); in 3D the ground choice **Site scan | Ground shapes** (was "3D Scan | 3D Terrain").
+- Under 768 px wide: the tool rail becomes a row above the bottom toolbar and the right panel a bottom sheet.
 - **Details:** the selection: kind, name (editable), Duplicate, Delete, a status line ("Looks good" / Needs attention / Heads up), the essentials, then folded sections (Height, Position, Spacing, Look …; each remembers being opened). Nothing selected → **Getting started** (Show your yard → Draw where trees can grow → Add trees → Check the sun → Arrange; the next step has a button) and a garden summary.
 - **Layers:** switches (grid, names, garden areas, background photo, site scan in Plan), the Ground everything stands on, **In your garden** (every object by kind; click selects, also hidden or see-through ones; the eye hides/shows it in 3D), then folded: Background photo, Site scan, 3D view, Turn the plan. A new selection opens Details, except a click in this list.
 - **⚙ Settings** (dialog, Esc closes): spacing rules, drawing & snapping, reference point, muted warnings, location & climate.
+- **Sun lens:** a "Sun map on the plan" switch at the top of the Sun panel (was the Sun map button in the top bar).
 - **Look (Details → Look, every object):** See-through (2D and 3D), Hide in 3D, Casts shadow (buildings, trees, grape rows; off = no shadow in 3D or in the sun analysis, e.g. when the scan already casts it), colors.
 
 ### 8.2 Tools & shortcuts
@@ -252,7 +259,7 @@ Other keys: Ctrl+Z / Ctrl+Shift+Z / Ctrl+Y, Ctrl+S / Ctrl+Shift+S, Delete, Esc, 
 - **Shift on release:** nearest spot (spiral search ≤ 20 ft) that satisfies all hard rules, preferring a nearby grid point.
 - **Alt-drag duplicates** the selection: trees, structures, vine rows, areas, paths, zones (copies get new ids; trees are unlocked).
 - Multi-select: move, delete, lock/unlock, change species.
-- Canopy: slider + typed input; height linked/unlinked; per-tree gap override; base elevation.
+- Canopy: slider + typed input, or drag the round handle on the canopy edge of a **selected** tree (live readout "12' canopy · was 10'", 1 in steps, one undo step); height linked/unlinked; per-tree gap override; base elevation.
 
 ### 8.5 Vine rows (trellis)
 - Vine count = `floor(length / spacing)` (min 1, +1% tolerance), **spread evenly over the whole length**; Properties shows the tally and the actual spacing when it differs.

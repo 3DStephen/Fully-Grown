@@ -18,6 +18,7 @@ import { autoStructureBase, groundAt, type Ground } from '../lib/ground';
 import { extrudeEdge, faceSlopeDeg, setTerrainZ } from '../lib/terrain';
 import { newTerrainFace } from '../lib/factory';
 import { GettingStarted } from './GettingStarted';
+import { duplicateSelection } from '../lib/actions';
 
 type Mut<T> = (fn: (o: T) => void) => void;
 
@@ -82,12 +83,7 @@ export function Properties() {
   const o = objs[0];
   const mut: Mut<AnyObject> = fn => update(p => { const t = findObject(p as Project, o.id); if (t) fn(t); });
   const v = violations.get(o.id), w = warnings.get(o.id);
-  const dup = () => {
-    const copies = duplicateObjects(project, [o.id]);
-    const off = ft(3);
-    update(p => { for (const c of copies) { if (c.kind === 'plant') c.pos = { x: c.pos.x + off, y: c.pos.y - off }; else c.path = { ...c.path, anchors: c.path.anchors.map(a => ({ ...a, p: { x: a.p.x + off, y: a.p.y - off }, ...(a.in ? { in: { x: a.in.x + off, y: a.in.y - off } } : {}), ...(a.out ? { out: { x: a.out.x + off, y: a.out.y - off } } : {}) })) }; addObject(p as Project, c); } });
-    useStore.setState({ selection: copies.map(c => c.id), selAnchor: null });
-  };
+  const dup = () => duplicateSelection([o.id]);
 
   return (
     <div className="panel details" data-testid="properties">

@@ -11,6 +11,9 @@ import { formatFeet } from '../lib/units';
 import { speciesName } from '../lib/plants';
 import { LenInput } from './inputs';
 import { Icon } from './icons';
+import { Pencil, Plus, Search, Sprout } from 'lucide-react';
+import { Btn, Divider, Surface } from './ui/Button';
+import { cn } from './ui/cn';
 
 /** Plain-language names (DESIGN.md): what a gardener would call each thing. */
 export const TOOL_INFO: Record<Tool, { label: string; key: string; icon: string; tip: string }> = {
@@ -26,49 +29,73 @@ export const TOOL_INFO: Record<Tool, { label: string; key: string; icon: string;
 };
 const DRAW: Tool[] = ['zone', 'structure', 'area', 'path', 'trellis', 'terrain'];
 
-/** Left rail, top: Select, the drawing tools, Measure. */
+/** Floating tool rail (DESIGN.md §4): Select, the drawing tools, Measure, then Plants (opens the plant tray). */
 export function Toolbar() {
   const tool = useStore(s => s.tool);
   const setTool = useStore(s => s.setTool);
+  const trayOpen = useStore(s => s.trayOpen);
   const b = (t: Tool) => {
     const i = TOOL_INFO[t];
     return (
-      <button key={t} className={`tool ${tool === t ? 'on' : ''}`} title={`${i.tip} (${i.key})`} data-testid={`tool-${t}`} onClick={() => setTool(t)}>
-        <Icon name={i.icon} /><span>{i.label}</span><kbd>{i.key}</kbd>
-      </button>
+      <Btn key={t} size="icon" active={tool === t} tip={<><b className="font-medium">{i.label}</b> · {i.tip}</>} shortcut={i.key} tipSide="right"
+        data-testid={`tool-${t}`} aria-label={i.label} onClick={() => setTool(t)}>
+        <Icon name={i.icon} size={20} />
+      </Btn>
     );
   };
   return (
-    <div className="toolbar">
+    <Surface className="pointer-events-auto flex flex-col gap-1 p-1 max-md:flex-row max-md:overflow-x-auto" aria-label="Tools" role="toolbar">
       {b('select')}
-      <h4>Draw</h4>
       {DRAW.map(b)}
       {b('measure')}
-    </div>
+      <Divider />
+      <Btn size="icon" tip="Plants: drag a tree onto the plan" tipSide="right" aria-label="Plants" data-testid="plants-open"
+        className={trayOpen ? 'bg-fg text-surface hover:bg-fg hover:text-surface' : ''} aria-expanded={trayOpen}
+        onClick={() => useStore.setState({ trayOpen: !trayOpen })}>
+        <Sprout size={20} strokeWidth={1.5} aria-hidden="true" />
+      </Btn>
+    </Surface>
   );
 }
 
+/** The plant tray: every tree, drag (or click, then click the plan) to plant. Grapes come from Grape rows. */
 export function Palette() {
   const ghost = useStore(s => s.ghostSpecies);
   useStore(s => s.project.customSpecies); // re-render when user-defined plants change
   const [editing, setEditing] = useState<Species | 'new' | null>(null);
+  const [q, setQ] = useState('');
+  const list = TREE_SPECIES.filter(sp => !q || speciesName(sp).toLowerCase().includes(q.toLowerCase()));
   return (
-    <div className="palette">
-      <h4>Trees <small>drag onto the plan</small></h4>
-      {TREE_SPECIES.map(sp => (
-        <div key={sp.id} className={`card ${ghost === sp.id ? 'on' : ''}`} data-testid={`palette-${sp.id}`}
-          onPointerDown={e => { if ((e.target as Element).closest('.edit')) return; e.preventDefault(); useStore.setState({ ghostSpecies: sp.id, tool: 'select' }); }}>
-          <img src={speciesIcon(sp)} alt="" draggable={false} />
-          <div><b>{speciesName(sp)}</b><span>{formatFeet(sp.defaultTargetSpreadM!, 0)} canopy{isCustomSpecies(sp.id) ? ' · my plant' : ''}</span></div>
-          {isCustomSpecies(sp.id)
-            ? <button className="edit" title="Edit this plant" data-testid={`edit-${sp.id}`} onClick={() => setEditing(sp)}>✎</button>
-            : <i style={{ background: sp.color }} />}
-        </div>
-      ))}
-      <button className="new-plant" data-testid="new-plant" onClick={() => setEditing('new')}>+ My own plant…</button>
-      <div className="note">Grapes: draw a Grape row; vines are placed for you.</div>
+    <Surface className="pointer-events-auto flex max-h-full w-72 flex-col gap-2 overflow-hidden p-3 shadow-pop" data-testid="plant-tray">
+      <div className="flex items-center justify-between">
+        <span className="font-semibold">Plants</span>
+        <span className="text-xs text-fg-3">Drag onto the plan</span>
+      </div>
+      <label className="flex h-9 items-center gap-2 rounded-ctl bg-muted px-2.5 text-fg-3">
+        <Search size={16} strokeWidth={1.5} aria-hidden="true" />
+        <input className="ui w-full border-0 bg-transparent text-[13px] text-fg outline-none placeholder:text-fg-3" placeholder="Search plants" value={q} onChange={e => setQ(e.target.value)} aria-label="Search plants" />
+      </label>
+      <div className="-mx-1 flex min-h-0 flex-col gap-0.5 overflow-y-auto px-1">
+        {list.map(sp => (
+          <div key={sp.id} data-testid={`palette-${sp.id}`}
+            className={cn('group flex h-12 shrink-0 cursor-grab touch-none select-none items-center gap-2.5 rounded-ctl px-2 transition-colors hover:bg-muted active:cursor-grabbing', ghost === sp.id && 'bg-accent-soft')}
+            onPointerDown={e => { if ((e.target as Element).closest('.edit')) return; e.preventDefault(); useStore.setState({ ghostSpecies: sp.id, tool: 'select', trayOpen: false }); }}>
+            <img src={speciesIcon(sp)} alt="" draggable={false} className="h-8 w-8" />
+            <div className="flex min-w-0 flex-1 flex-col leading-tight">
+              <span className="truncate text-sm font-medium">{speciesName(sp)}</span>
+              <span className="truncate font-mono text-xs text-fg-3">{formatFeet(sp.defaultTargetSpreadM!, 0)} canopy{isCustomSpecies(sp.id) ? ' · my plant' : ''}</span>
+            </div>
+            {isCustomSpecies(sp.id)
+              ? <button className="edit ui cursor-pointer rounded-ctl p-1.5 text-fg-3 hover:bg-line hover:text-fg" title="Edit this plant" data-testid={`edit-${sp.id}`} onClick={() => setEditing(sp)}><Pencil size={14} /></button>
+              : <i className="h-2.5 w-2.5 rounded-full" style={{ background: sp.color }} />}
+          </div>
+        ))}
+        {!list.length && <div className="px-2 py-3 text-[13px] text-fg-3">No plant matches “{q}”.</div>}
+      </div>
+      <Btn size="sm" variant="ghost" className="justify-start" data-testid="new-plant" onClick={() => setEditing('new')}><Plus size={16} strokeWidth={1.5} aria-hidden="true" />Add your own plant</Btn>
+      <div className="px-1 text-xs text-fg-3">Grapes: draw a Grape row; vines are placed for you.</div>
       {editing && <CustomPlantDialog species={editing === 'new' ? null : editing} onClose={() => setEditing(null)} />}
-    </div>
+    </Surface>
   );
 }
 
@@ -93,7 +120,7 @@ export function OptionBar() {
       useStore.setState({ bgAlign: null });
     };
     return (
-      <div className="optionbar align" data-testid="align-bar">
+      <div className="optionbar pointer-events-auto flex flex-wrap items-center gap-3 rounded-panel bg-warn-soft px-4 py-2 shadow-pop" data-testid="align-bar">
         {al.stage === 'image'
           ? <span><b>Align background:</b> click reference point {al.imagePts.length + 1} of 2 on the image.</span>
           : <span><b>Align background:</b> click where point {al.planPts.length + 1} belongs on the plan — or type the real distance between the two points: <LenInput value={undefined} placeholder="e.g. 50'" min={0.01} onChange={setScale} testId="align-distance" /> (Enter)</span>}
@@ -101,8 +128,10 @@ export function OptionBar() {
       </div>
     );
   }
+  const hint = s.ghostSpecies ? `Placing ${speciesName(SPECIES_MAP[s.ghostSpecies])}: click or let go on the plan` : HINTS[s.tool];
+  if (!hint && s.tool !== 'area' && s.tool !== 'path') return null; // calm: nothing to say while selecting
   return (
-    <div className="optionbar">
+    <div className="optionbar pointer-events-auto flex max-w-[min(720px,calc(100vw-32px))] flex-wrap items-center gap-3 rounded-panel bg-surface px-4 py-2 text-[13px] shadow-float ring-1 ring-black/[.03]" data-testid="hint-bar">
       {s.tool === 'area' && <label>Kind{' '}
         <select value={s.areaType} data-testid="area-type" onChange={e => useStore.setState({ areaType: e.target.value as AreaType })}>
           <option value="hardscape">Patio / paving</option><option value="lawn">Lawn</option><option value="bed">Planting bed</option><option value="flowerBed">Flower bed</option><option value="vegGarden">Vegetable garden</option><option value="groundcover">Groundcover</option>
@@ -114,7 +143,7 @@ export function OptionBar() {
           </select></label>
         <label>Width <LenInput value={s.pathWidthM} min={0.1} onChange={m => useStore.setState({ pathWidthM: m })} /></label>
       </>}
-      <span className="hint">{s.ghostSpecies ? `Placing ${speciesName(SPECIES_MAP[s.ghostSpecies])}` : HINTS[s.tool] ?? (s.selection.length ? 'Drag it to move. Drag a round point to reshape; double-click an edge to add a point. Delete removes it. Esc to deselect.' : 'Click something to select it, or drag a tree in from the left. Drag empty space to pick several.')}</span>
+      <span className="hint text-fg-2">{hint}</span>
     </div>
   );
 }
