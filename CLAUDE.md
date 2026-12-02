@@ -7,7 +7,7 @@ Local single-user web app for planning a home orchard: draw planting zones, stru
 **Read in this order:** `DESIGN.md` (the interface: names, layout, select-then-move, tokens, stack; `DESIGN_old.md` is the previous version) → `SPEC.md` (what the app does, v2.4 = as built) → this file (how to work here) → `DECISIONS.md` (why things are the way they are; append to it).
 
 ## Owner
-Stephen. Fairly new to software engineering: explain unfamiliar tech briefly, keep answers concise and direct, no flattery. He uses the app on Windows; project lives at `D:\Vibe Coding\FullyGrown`. The project is in git (a public GitHub repo).
+Stephen. Fairly new to software engineering: explain unfamiliar tech briefly, keep answers concise and direct, no flattery. He uses the app on Windows; project lives at `D:\Vibe Coding\FullyGrown`. The project is in git.
 
 ## Commands
 ```
