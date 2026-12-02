@@ -12,9 +12,16 @@ import { providers } from './providers';
 
 export interface GenerateOptions { plants: string[]; providerIds?: ProviderId[]; count?: number; ref?: string; subjectOverride?: string; log?: (s: string) => void }
 
+/** Services with a key run; the rest are skipped before any run is created, so they leave no failed rows. */
+export function splitByKey(ids: readonly ProviderId[], env: Record<string, string | undefined>, cfg: Record<string, { envKey: string }>) {
+  return { ready: ids.filter((id) => env[cfg[id].envKey]), missing: ids.filter((id) => !env[cfg[id].envKey]) };
+}
+
 export async function generate(o: GenerateOptions): Promise<RenderMeta[]> {
   const log = o.log ?? console.log, style = loadStyle(), env = loadEnv(), cfg = loadProviders();
-  const ids = o.providerIds ?? [...PROVIDERS];
+  const { ready: ids, missing } = splitByKey(o.providerIds ?? [...PROVIDERS], env, cfg);
+  if (missing.length) log(`Skipping ${missing.map((id) => `${id} (${cfg[id].envKey} not set)`).join(', ')}: keys go in scripts/render-lab/.env`);
+  if (!ids.length) throw new Error('No service has a key: copy scripts/render-lab/.env.example to .env and add at least one key.');
   const made: RenderMeta[] = [];
   for (const plant of o.plants) {
     const state = loadState(plant);
@@ -24,14 +31,13 @@ export async function generate(o: GenerateOptions): Promise<RenderMeta[]> {
     log(`\n${plant}  run ${run}\n${prompt}\n`);
     for (let n = 0; n < (o.count ?? 1); n++) {
       await Promise.all(ids.map(async (id) => {
-        const key = env[cfg[id].envKey];
+        const key = env[cfg[id].envKey]!;
         const suffix = (o.count ?? 1) > 1 ? `-${n + 1}` : '';
         const base = `r${run}-${id}${suffix}`;
         const meta: RenderMeta = { file: base + '.png', plant, provider: id, model: '', run, prompt, subject: state.subject, styleVersion: style.version,
           seed: null, referenceImage: o.ref ?? null, estCostUsd: cfg[id].estCostUsd, seconds: 0, madeAt: new Date().toISOString() };
         const t0 = Date.now();
         try {
-          if (!key) throw new Error(`${cfg[id].envKey} is not set (scripts/render-lab/.env)`);
           const r = await providers[id]({ prompt, width: style.widthPx, height: style.heightPx, referenceImage: o.ref }, key);
           writeFileSync(join(plantDir(plant), meta.file), await normalize(r.bytes, style));
           meta.model = r.model; meta.seed = r.seed;
@@ -59,5 +65,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   generate({ plants, providerIds: provider ? [provider] : undefined, count, ref }).then((made) => {
     const cost = made.reduce((s, m) => s + m.estCostUsd, 0);
     console.log(`\n${made.filter((m) => !m.error).length}/${made.length} images, about $${cost.toFixed(2)}. Review: npm run lab:review`);
-  });
+  }).catch((e) => { console.error(String(e?.message ?? e)); process.exitCode = 1; });
 }

@@ -13,6 +13,7 @@ src/data/site.local.json
 # Render lab
 scripts/render-lab/.env
 scripts/render-lab/out
+!scripts/render-lab/.env.example
 
 # Personal garden files and house scans. Only Projects/examples/ is tracked.
 *.plants
