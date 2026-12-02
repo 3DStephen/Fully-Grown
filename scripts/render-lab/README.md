@@ -61,6 +61,7 @@ the ground (anything there becomes part of the tree).
 scripts/render-lab/
   style.json        shared look, versioned
   providers.json    model ids, rough cost per image, env key names
+  .env.example      copy to .env and add your keys
   .env              your keys (git-ignored)
   lib.ts            prompt building, state, normalizing
   providers.ts      one adapter per service (Gemini generateContent, OpenAI images, BFL submit + poll)

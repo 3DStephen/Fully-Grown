@@ -1,15 +1,20 @@
 // Copyright 2026 Stephen Phillips. Licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE).
-// Review page for the render lab:  npm run lab:review  →  http://localhost:7788
+// Review page for the render lab:  npm run lab:review  →  http://127.0.0.1:7788
 // Per plant: every run as a row (one image per service), pick a favorite, score each image, edit the plant's
 // description, regenerate (all services or one). Top: scoreboard per service. Everything is saved in out/<plant>/state.json.
-import { createServer } from 'node:http';
+import { IncomingMessage, ServerResponse, createServer } from 'node:http';
+import { pathToFileURL } from 'node:url';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   PROVIDERS, ProviderId, REVIEW_PORT, isImageFile, isLocalHost, isLocalOrigin, isPlantId,
-  listMeta, listPlants, loadState, loadStyle, outDir, plantDir, saveState, speciesIds,
+  listMeta, listPlants, loadEnv, loadProviders, loadState, loadStyle, outDir, plantDir, saveState, speciesIds,
 } from './lib';
-import { generate } from './generate';
+import { generate, splitByKey } from './generate';
+
+/** What the handler reaches outside itself: tests swap these so nothing can call a paid service. */
+export interface Deps { generate: typeof generate; env: () => Record<string, string | undefined> }
+const realDeps: Deps = { generate, env: loadEnv };
 
 const PORT = REVIEW_PORT, HOST = '127.0.0.1';       // this computer only: the page can spend money on the services
 const MAX_BODY = 64 * 1024;
@@ -100,7 +105,7 @@ async function gen(plant,provider){
 load();
 </script>`;
 
-createServer(async (req, res) => {
+export const handler = (deps: Deps = realDeps) => async (req: IncomingMessage, res: ServerResponse) => {
   const url = new URL(req.url ?? '/', 'http://x');
   const send = (code: number, body: string | Buffer, type = 'text/plain') => { res.writeHead(code, { 'Content-Type': type }); res.end(body); };
   try {
@@ -122,6 +127,7 @@ createServer(async (req, res) => {
     // JSON only: a cross-site form or a text/plain POST can't send this without a preflight, which is never answered.
     if ((req.headers['content-type'] ?? '').split(';')[0].trim().toLowerCase() !== 'application/json') return send(415, 'expected application/json');
     let body = '';
+    req.setEncoding('utf8');            // chunks arrive as text, so a multi-byte character can't be split between two
     for await (const c of req) { body += c; if (body.length > MAX_BODY) return send(413, 'request too large'); }
     let b: any;
     try { b = JSON.parse(body); } catch { return send(400, 'bad JSON'); }
@@ -147,15 +153,23 @@ createServer(async (req, res) => {
     if (url.pathname === '/api/generate') {
       if (b.provider != null && b.provider !== '' && !PROVIDERS.includes(b.provider)) return send(400, 'unknown provider');
       if (b.subject != null && (typeof b.subject !== 'string' || b.subject.length > 4000)) return send(400, 'bad subject');
+      // Say so now if no chosen service has a key, instead of starting a run that can only fail.
+      const { ready, missing } = splitByKey(b.provider ? [b.provider as ProviderId] : [...PROVIDERS], deps.env(), loadProviders());
+      if (!ready.length) return send(400, `No key for ${missing.join(', ')}: add one to scripts/render-lab/.env (see .env.example).`);
       if (busy) return send(409, `already generating ${busy}`);
       const s = loadState(b.plant);
       // The favorite becomes a file sent to a paid service, so it must be one of the lab's own images.
       const ref = b.useRef === true && isImageFile(s.favorite) ? join(plantDir(b.plant), s.favorite) : undefined;
       busy = b.plant;
-      generate({ plants: [b.plant], providerIds: b.provider ? [b.provider as ProviderId] : undefined, subjectOverride: b.subject || undefined, ref })
+      deps.generate({ plants: [b.plant], providerIds: b.provider ? [b.provider as ProviderId] : undefined, subjectOverride: b.subject || undefined, ref })
         .catch((e) => console.error(e)).finally(() => { busy = null; });
       return send(200, 'started');
     }
     send(404, 'not found');
   } catch (e: any) { send(500, String(e.message ?? e)); }
-}).listen(PORT, HOST, () => console.log(`Render lab review: http://${HOST}:${PORT}  (this computer only)`));
+};
+
+// Start the server only when this file is run itself, so tests can import the handler without opening a port.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  createServer(handler()).listen(PORT, HOST, () => console.log(`Render lab review: http://${HOST}:${PORT}  (this computer only)`));
+}
