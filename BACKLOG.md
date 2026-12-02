@@ -14,7 +14,7 @@ What Stephen wants someday, in his words where he gave them, with the date. Groo
 - (2026-11-19) Depth and flat-color ID mask output for the genAI render pass.
 - (2026-11-19) Phase 5: warnings panel grouped by severity; harvest-window view mode with month scrubber; export presets UI.
 - (2026-12-01, from the "Not built yet" notes in `DESIGN.md`) 2D↔3D camera animation; first-run demo garden with 3–5 contextual tips; phone bottom-sheet snap points, pinch-zoom and two-finger pan; the 640/1024 breakpoints; dark mode for the plan canvas and the panel internals that are still light-only.
-- (2026-12-01, `DESIGN.md` §14) Still open: a command palette (not for v1), and one brand name (the app still says "Orchard Planner" in places).
+- (2026-12-01, `DESIGN.md` §14) A command palette (not for v1).
 
 ## Cleanup
 

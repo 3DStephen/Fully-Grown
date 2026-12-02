@@ -8,7 +8,7 @@ The rules in force for this project, and why. Every agent reads all of this at t
 
 Format: a `### D-<n> · <the rule, in one line>` heading, then `Why:` and `Since:` lines, plus `Replaces:` when it replaced something. IDs are never reused.
 
-The rules for changing the code in `CLAUDE.md` ("Rules for changes") aren't repeated here. `DECISIONS-HISTORY.md` holds the dated history these were drawn from, and `SPEC.md` describes the app as built.
+Most rules for changing the code are in `CLAUDE.md` ("Rules for changes") and aren't repeated here. `DECISIONS-HISTORY.md` holds the dated history these were drawn from, and `SPEC.md` describes the app as built.
 
 ---
 
@@ -33,7 +33,7 @@ Why: looking around must never change the design or the undo history.
 Since: 2026-11-12
 
 ### D-5 · The 3D view, scan loaders and splat renderer load on demand
-They stay out of the 2D bundle; only `SplatPlants.tsx` may import `@sparkjsdev/spark`.
+They stay out of the 2D bundle: `@sparkjsdev/spark` is imported only by `src/lib/render/splat/spark.three.ts`, which only the lazily loaded `SplatPlants.tsx` uses.
 Why: so the 2D app doesn't grow.
 Since: 2026-11-12
 
@@ -48,7 +48,7 @@ Why: so the new stack could land without rewriting every panel in one change.
 Since: 2026-11-25
 
 ### D-8 · The AI picture pass uses a local ComfyUI with built-in nodes and single-file checkpoints only
-SDXL-family checkpoints work; FLUX.2, Z-Image and Qwen ship as separate files and need a graph that isn't built.
+The graph targets SDXL-family checkpoints and has never run against a real ComfyUI; FLUX.2, Z-Image and Qwen ship as separate files and need a graph that isn't built.
 Why: nothing has to be installed inside ComfyUI.
 Since: 2026-11-14
 
@@ -70,3 +70,7 @@ Since: 2026-11-14
 Set by `canopyHeightRatio`, not taken from or clamped to the species' height range.
 Why: the owner's rule: an 8 ft canopy is 8 ft tall, "nearly 1:1, could be slightly higher".
 Since: 2026-11-12
+
+### D-13 · The context bar has no exit animation
+Why: a fading bar kept catching clicks.
+Since: 2026-11-25
