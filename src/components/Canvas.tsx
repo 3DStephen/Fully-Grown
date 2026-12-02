@@ -155,7 +155,7 @@ export function Canvas() {
   const setView = (v: Partial<typeof view>) => useStore.setState(st => ({ view: { ...st.view, ...v } }));
 
   const step = settings.snapStepM ?? DEFAULTS.snapStepM;
-  /** Round a placement to the snap grid (3 in by default) when grid snapping is on. */
+  /** Round a placement to the snap grid (2 in by default) when grid snapping is on. */
   const snapGrid = (w: Vec2): Vec2 => (settings.snapToGrid && step > 0 ? { x: Math.round(w.x / step) * step, y: Math.round(w.y / step) * step } : w);
   const snapPoint = (w: Vec2, opts?: { constrainFrom?: Vec2 | null; skip?: { id: Id; index: number } }): Vec2 => {
     if (opts?.constrainFrom) {

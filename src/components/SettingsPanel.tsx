@@ -43,7 +43,7 @@ export function SettingsPanel() {
       <fieldset>
         <legend>Drawing</legend>
         <Row label="Snap placements to grid"><input type="checkbox" checked={settings.snapToGrid} onChange={e => set(s => { s.snapToGrid = e.target.checked; })} /></Row>
-        <Row label="Snap step" title="Points, trees and moves land on multiples of this (default 3 in)"><LenInput value={settings.snapStepM ?? DEFAULTS.snapStepM} min={0.01} onChange={m => set(s => { s.snapStepM = m; })} /></Row>
+        <Row label="Snap step" title="Points, trees and moves land on multiples of this (default 2 in)"><LenInput value={settings.snapStepM ?? DEFAULTS.snapStepM} min={0.01} onChange={m => set(s => { s.snapStepM = m; })} /></Row>
         <Row label="Snap to points"><input type="checkbox" checked={settings.snapToPoints} onChange={e => set(s => { s.snapToPoints = e.target.checked; })} /></Row>
         <Row label="North angle (°)" title="Clockwise rotation of true north from the top of the plan. You can also drag the compass."><NumInput value={Math.round(settings.northAngleDeg * 10) / 10} min={-360} max={360} step={1} onChange={n => set(s => { s.northAngleDeg = ((n % 360) + 360) % 360; })} /></Row>
         <div className="btns">

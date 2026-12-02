@@ -137,7 +137,7 @@ export interface Settings {
   /** What everything stands on, in 2D, 3D and the sun analysis (SPEC §13.4). */
   groundSource: GroundSource;
   snapToGrid: boolean; snapToPoints: boolean;
-  snapStepM?: number;                          // placement snap increment, default 3 in
+  snapStepM?: number;                          // placement snap increment, default 2 in
   sun: { preset: SunPreset; customRange?: [string, string]; gridResolutionM: number };
 }
 

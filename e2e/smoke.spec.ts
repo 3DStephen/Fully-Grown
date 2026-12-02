@@ -411,15 +411,15 @@ test('user-defined plant, gray plants under the heatmap, grape vine label', asyn
   await expect.poll(fill).toBe('#8a8a8a');
 });
 
-test('3 in snapping, point editing with the select tool, Alt-drag duplicates, vine highlight and clearance', async ({ page }) => {
+test('2 in snapping, point editing with the select tool, Alt-drag duplicates, vine highlight and clearance', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => (window as any).__store.setState({ view: { cx: 12, cy: 9, scale: 14, rot: 0 } }));
   await drawRect(page, 'zone', 0, 0, 70, 50);
   await drawRect(page, 'structure', 40, 30, 60, 45);
-  const step = 0.3048 / 4;
+  const step = 0.3048 / 6; // the default snap step, 2 in (DEFAULTS.snapStepM in src/lib/config.ts)
   const onGrid = (m: number) => Math.abs(m / step - Math.round(m / step)) < 1e-6;
 
-  // a dropped tree lands on the 3 in grid; dragging keeps it there; selecting it shows Properties
+  // a dropped tree lands on the 2 in grid; dragging keeps it there; selecting it shows Properties
   await page.getByTestId('tab-sun').click();
   await dragFromPalette(page, 'santa_teresa_lemon', 15.13, 12.41);
   let pl = (await state(page)).plants[0];
