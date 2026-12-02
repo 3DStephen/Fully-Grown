@@ -434,7 +434,7 @@ A very simple 3D editor for ground shapes, for when the scan is out of date or t
 
 **Phase 2:** heatmap for all presets with legend; shadows from canopies (density, leaf-off), trunks, vine foliage, structures; north angle respected (structure shadow points north at solar noon); canopy cells show the tree's own sun with one-sided shade; time scrubber; per-tree and per-bed sun; amber warnings with muting.
 
-**Phase 3:** confirmation before run; locked plants and existing foliage never move; species and counts unchanged; 3–5 layouts satisfying all hard rules (or reporting pruning / didn't fit); shrink-to-fit never below the minimum; priorities change results; "room" priority pushes trees to edges; room-left metrics; results on the 3 in grid; gap fill with min/max sizes; worker with progress and cancel.
+**Phase 3:** confirmation before run; locked plants and existing foliage never move; species and counts unchanged; 3–5 layouts satisfying all hard rules (or reporting pruning / didn't fit); shrink-to-fit never below the minimum; priorities change results; "room" priority pushes trees to edges; room-left metrics; results on the 2 in grid; gap fill with min/max sizes; worker with progress and cancel.
 
 ---
 
