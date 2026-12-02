@@ -436,6 +436,12 @@ A very simple 3D editor for ground shapes, for when the scan is out of date or t
 
 **Phase 3:** confirmation before run; locked plants and existing foliage never move; species and counts unchanged; 3–5 layouts satisfying all hard rules (or reporting pruning / didn't fit); shrink-to-fit never below the minimum; priorities change results; "room" priority pushes trees to edges; room-left metrics; results on the 3 in grid; gap fill with min/max sizes; worker with progress and cancel.
 
+**Phase 4 (3D, import, terrain):**
+- *4a* — Dragging a selected tree in 3D moves it along the ground, the 3D view makes no requests outside this computer, and 2D comes back unchanged. Select-then-move behaves the same in Plan and 3D (a press only selects; a drag moves the selected thing). Tests: `e2e/smoke.spec.ts` "3D view: toggle, drag a tree…" and "select then move, the same in Plan and 3D…"; camera, light, label fade and stair geometry in `tests/scene3d.test.ts`.
+- *4b* — Matching the background lays the scan's footprint exactly over the photo, respects rotation and units, and warns on a proportion mismatch. Tests: `tests/model.test.ts`. Importing a real scan and its look in the browser: manual (the 258 MB test scan isn't loaded in tests).
+- *4c* — A terrain face drawn flat has height 0, an extruded edge with Down = Out × tan 23° slopes 23°, welded points rise together, and trees, buildings, paths and vine rows stand on that ground; a hill to the south shades the yard below it. Tests: `tests/terrain.test.ts`, `tests/ground.test.ts`, and `e2e/smoke.spec.ts` "terrain tool: draw a face, extrude an edge 23°…".
+- *4a–4c visuals* (terrain shadows and the heat overlay on the 3D mesh, how the scan and photo drape look): manual.
+
 ---
 
 ## 16. JSON export — `src/lib/export.ts`
