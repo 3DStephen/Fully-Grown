@@ -68,7 +68,23 @@ export function buildPrompt(style: Style, subject: string): string {
     style.season, style.finish, style.negative].filter(Boolean).join(' ');
 }
 
-export function plantDir(plant: string) { const d = join(outDir, plant); mkdirSync(d, { recursive: true }); return d; }
+/** Plant ids are species ids: lower-case letters, digits and underscores. Anything else could reach outside out/. */
+export const isPlantId = (s: unknown): s is string => typeof s === 'string' && /^[a-z0-9_]+$/.test(s);
+/** The only image names the lab writes: r<run>-<service>[-<n>].png */
+export const isImageFile = (s: unknown): s is string => typeof s === 'string' && /^r\d+-[a-z]+(-\d+)?\.png$/.test(s);
+export const speciesIds = (): string[] => (readJson(join(root, 'src/data/species.json')).species as any[]).map((s) => s.id);
+
+/** The review page answers only requests addressed to this computer (no DNS rebinding) and made by its own page. */
+export const REVIEW_PORT = 7788;
+const LOCAL_HOSTS = [`127.0.0.1:${REVIEW_PORT}`, `localhost:${REVIEW_PORT}`];
+export const isLocalHost = (host: unknown) => typeof host === 'string' && LOCAL_HOSTS.includes(host.toLowerCase());
+export const isLocalOrigin = (origin: unknown) =>
+  origin === undefined || (typeof origin === 'string' && LOCAL_HOSTS.some((h) => origin.toLowerCase() === `http://${h}`));
+
+export function plantDir(plant: string) {
+  if (!isPlantId(plant)) throw new Error(`invalid plant id ${JSON.stringify(plant)}`);
+  const d = join(outDir, plant); mkdirSync(d, { recursive: true }); return d;
+}
 export function loadState(plant: string): PlantState {
   const p = join(plantDir(plant), 'state.json');
   return existsSync(p) ? readJson(p) : { subject: defaultSubject(plant), favorite: null, notes: {}, scores: {} };
@@ -79,7 +95,7 @@ export function listMeta(plant: string): RenderMeta[] {
     .sort((a, b) => a.run - b.run || a.provider.localeCompare(b.provider));
 }
 export function nextRun(plant: string): number { return listMeta(plant).reduce((m, x) => Math.max(m, x.run), 0) + 1; }
-export function listPlants(): string[] { return existsSync(outDir) ? readdirSync(outDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) : []; }
+export function listPlants(): string[] { return existsSync(outDir) ? readdirSync(outDir, { withFileTypes: true }).filter((d) => d.isDirectory() && isPlantId(d.name)).map((d) => d.name) : []; }
 
 /** Every service returns slightly different files; force one size and PNG so the splat step sees identical input. */
 export async function normalize(bytes: Uint8Array, style: Style): Promise<Uint8Array> {
