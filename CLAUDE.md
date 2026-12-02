@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # CLAUDE.md — agent handoff
 
 Local single-user web app for planning a home orchard: draw planting zones, structures, areas, paths and grape vine rows; place fruit trees; live spacing rules, sun heatmap (with terrain shadows), layout optimizer, 3D viewer, site scan import, simple terrain modeler, JSON export.
