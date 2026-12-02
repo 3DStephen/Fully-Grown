@@ -1,6 +1,7 @@
+// Copyright 2026 Stephen Phillips. Licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE).
 // Input checks of the render lab's review server (scripts/render-lab). The server itself is tested by hand.
 import { describe, expect, it } from 'vitest';
-import { isImageFile, isLocalHost, isLocalOrigin, isPlantId, speciesIds } from '../scripts/render-lab/lib';
+import { isImageFile, isLocalHost, isLocalOrigin, isPlantId, parseProviderId, speciesIds } from '../scripts/render-lab/lib';
 
 describe('render lab input checks', () => {
   it('accepts species ids and rejects anything that could leave out/', () => {
@@ -12,6 +13,17 @@ describe('render lab input checks', () => {
     for (const ok of ['r3-gemini.png', 'r12-bfl-2.png']) expect(isImageFile(ok)).toBe(true);
     for (const bad of ['../state.json', 'r3-gemini.json', 'state.png', 'r3-gemini.png/..', '..%2fr1-bfl.png', '../../r1-bfl.png', '', null])
       expect(isImageFile(bad)).toBe(false);
+  });
+
+  it('refuses a service name it does not know, by name', () => {
+    expect(parseProviderId('bfl')).toBe('bfl');
+    expect(() => parseProviderId('bfi')).toThrow(/unknown service "bfi".*gemini, openai, bfl/);
+    expect(() => parseProviderId('')).toThrow(/unknown service/);
+  });
+
+  it('image names use only the known services', () => {
+    expect(isImageFile('r3-midjourney.png')).toBe(false);
+    expect(isImageFile('r3-openai-2.png')).toBe(true);
   });
 
   it('knows every built-in species, and every id is a valid plant id', () => {

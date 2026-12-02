@@ -71,7 +71,14 @@ export function buildPrompt(style: Style, subject: string): string {
 /** Plant ids are species ids: lower-case letters, digits and underscores. Anything else could reach outside out/. */
 export const isPlantId = (s: unknown): s is string => typeof s === 'string' && /^[a-z0-9_]+$/.test(s);
 /** The only image names the lab writes: r<run>-<service>[-<n>].png */
-export const isImageFile = (s: unknown): s is string => typeof s === 'string' && /^r\d+-[a-z]+(-\d+)?\.png$/.test(s);
+const IMAGE_NAME = new RegExp(`^r\\d+-(${PROVIDERS.join('|')})(-\\d+)?\\.png$`);
+export const isImageFile = (s: unknown): s is string => typeof s === 'string' && IMAGE_NAME.test(s);
+
+/** A service name from the command line; a typo is refused by name instead of silently running nothing or everything. */
+export function parseProviderId(s: string): ProviderId {
+  if (!(PROVIDERS as readonly string[]).includes(s)) throw new Error(`unknown service "${s}": use ${PROVIDERS.join(', ')}`);
+  return s as ProviderId;
+}
 export const speciesIds = (): string[] => (readJson(join(root, 'src/data/species.json')).species as any[]).map((s) => s.id);
 
 /** The review page answers only requests addressed to this computer (no DNS rebinding) and made by its own page. */
@@ -95,13 +102,22 @@ export function listMeta(plant: string): RenderMeta[] {
     .sort((a, b) => a.run - b.run || a.provider.localeCompare(b.provider));
 }
 export function nextRun(plant: string): number { return listMeta(plant).reduce((m, x) => Math.max(m, x.run), 0) + 1; }
-export function listPlants(): string[] { return existsSync(outDir) ? readdirSync(outDir, { withFileTypes: true }).filter((d) => d.isDirectory() && isPlantId(d.name)).map((d) => d.name) : []; }
+/** Only folders named for a known species: a mistyped folder in out/ can't break the review page. */
+export function listPlants(known: readonly string[] = speciesIds()): string[] {
+  return existsSync(outDir) ? readdirSync(outDir, { withFileTypes: true }).filter((d) => d.isDirectory() && known.includes(d.name)).map((d) => d.name) : [];
+}
 
 /** Every service returns slightly different files; force one size and PNG so the splat step sees identical input. */
-export async function normalize(bytes: Uint8Array, style: Style): Promise<Uint8Array> {
+const importSharp = () => import('sharp');
+export type SharpModule = Awaited<ReturnType<typeof importSharp>>;
+/** Loads sharp, keeping its own error (a missing package and a broken native build need different fixes). */
+export async function loadSharp(load: () => Promise<SharpModule> = importSharp): Promise<SharpModule> {
+  try { return await load(); }
+  catch (e: any) { throw new Error(`sharp could not be loaded: ${String(e?.message ?? e)}. Run npm install; sharp gives every service the same size and format.`); }
+}
+export async function normalize(bytes: Uint8Array, style: Style, sharp?: SharpModule): Promise<Uint8Array> {
   // No fallback: a set of mixed sizes and formats would defeat the point of the lab.
-  const mod = await import('sharp').catch(() => null);
-  if (!mod) throw new Error('sharp is missing: run npm install (it gives every service the same size and format)');
+  const mod = sharp ?? await loadSharp();
   return new Uint8Array(await mod.default(bytes).resize(style.widthPx, style.heightPx, { fit: 'cover' }).png().toBuffer());
 }
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
