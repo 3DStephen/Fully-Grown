@@ -28,7 +28,7 @@ To try the newest pull request instead, double-click **`Test Latest PR.bat`**. I
 
 ## Quick tour
 
-- **Draw:** Planting zone (Z), Structure (S), Area (P), Path (L), Trellis (T). Click for corners, click-drag for curves, Enter to finish. Click any shape to drag its points; double-click its outline to add a point. You can draw several planting zones. Placements snap to a 3 in grid (Settings).
+- **Draw:** Planting zone (Z), Structure (S), Area (P), Path (L), Trellis (T). Click for corners, click-drag for curves, Enter to finish. Click any shape to drag its points; double-click its outline to add a point. You can draw several planting zones. Placements snap to a 2 in grid (Settings).
 - **Plants:** drag a card from the left onto the plan. "+ New plant…" under the list defines your own plant (saved with the project). A red rotating dashed outline means a spacing rule is broken; hold Shift while dropping to snap to the nearest valid spot. Alt-drag duplicates (trees, structures, vine rows…), arrows nudge. For a tree or shrub that's already there, tick "Ignore rules (existing foliage)": it can go anywhere, is drawn black, never moves, and other plants keep clear of it. To skip spacing rules for a whole dense planting, select its garden area and tick "Ignore spacing rules". Icons at each tree's upper right show sun status (green/amber/red), warnings, pruned and locked; hover for detail.
 - **Right panel tabs:** Properties (or project Settings when nothing is selected), View (rotation, grid, labels, background image), Sun (heatmap, shadows, results), Optimizer.
 - **Arrow keys:** pan the view; with something selected they nudge it.
