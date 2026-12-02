@@ -7,7 +7,7 @@ Local single-user web app for planning a home orchard: draw planting zones, stru
 **Read in this order:** `DESIGN.md` (the interface: names, layout, select-then-move, tokens, stack; `DESIGN_old.md` is the previous version) → `SPEC.md` (what the app does, v2.4 = as built) → this file (how to work here) → `DECISIONS.md` (why things are the way they are; append to it).
 
 ## Owner
-Stephen. Fairly new to software engineering: explain unfamiliar tech briefly, keep answers concise and direct, no flattery. He uses the app on Windows; project lives at `D:\Vibe Coding\FullyGrown`. No git yet.
+Stephen. Fairly new to software engineering: explain unfamiliar tech briefly, keep answers concise and direct, no flattery. He uses the app on Windows; project lives at `D:\Vibe Coding\FullyGrown`. The project is in git.
 
 ## Commands
 ```
@@ -71,7 +71,7 @@ scripts/                fetch-site-climate.ts (site.config.json is git-ignored: 
 - **No plant numbers in code.** They live in `species.json` (with a source or listed in `estimates`) or in user-defined plants. Non-plant defaults go in `lib/config.ts`.
 - **Meters and degrees internally; display imperial** via `lib/units.ts`. Plan frame: x right, y up. `northAngleDeg` is clockwise from plan +Y and only affects sun math. View rotation is display-only (localStorage), never in the project.
 - **Changing the saved data format** = bump `schemaVersion` in `types.ts`, add a step to `migrate()` in `persistence.ts`, add a test. Current version: **5**. Autosave restores go through `migrate()` too.
-- **Rule tolerance:** rules pass within 1 mm (`EPS = 1e-3` in rules.ts); messages show feet to 2 decimals. A single zone uses its raw polygon (union rounding caused false violations).
+- **Rule tolerance:** rules pass within 1.5 in (`ruleToleranceM` in `lib/config.ts`, used as `EPS` in rules.ts); messages show feet to 2 decimals. A single zone uses its raw polygon (union rounding caused false violations).
 - **Labels:** tree labels are the common name with no numbers ("Reed Avocado", "Grape Vine").
 - **Names and interaction:** use the DESIGN.md vocabulary in the UI (Garden area, Building, Lawn & beds, Grape row, Ground shape, Arrange, Keep in place, Already planted); code keeps the old type names (zone, structure, area, trellis, terrain, optimizer). Selecting and moving must stay identical in Plan and 3D: press selects, drag moves only selected things.
 - **New controls:** build with Tailwind utilities and the `components/ui/` pieces (`Btn`, `Segmented`, `Surface`, `Tip`, menus); colors only through the tokens in `styles.css` (`bg-surface`, `text-fg-2`, `bg-accent` …). Essentials visible, the rest in a `Section`; on/off = `Toggle`; keep `data-testid`s stable (e2e relies on them).
@@ -85,8 +85,8 @@ scripts/                fetch-site-climate.ts (site.config.json is git-ignored: 
 - When the behavior changes: update `SPEC.md` and add a dated entry to `DECISIONS.md`. Apply doc edits with checks (fail if the old text isn't found) — a stale copy once wiped two rounds of docs.
 
 ## Verifying a change
-1. `npm run typecheck` and `npm test` (86 unit tests).
-2. Start `npm run dev`, then `npm run e2e` (11 tests; 3D tests need WebGL — headless Chrome falls back to SwiftShader).
+1. `npm run typecheck` and `npm test` (172 unit tests in 23 files).
+2. `npm run e2e` starts the dev server itself if none is running on 5173 (11 tests; 3D tests need WebGL — headless Chrome falls back to SwiftShader).
 3. For anything visual, take a Playwright screenshot and look at it.
 4. `npm run build` before handing off.
 
