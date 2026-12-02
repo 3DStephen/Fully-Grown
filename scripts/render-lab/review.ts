@@ -5,10 +5,15 @@
 import { createServer } from 'node:http';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { PROVIDERS, ProviderId, listMeta, listPlants, loadState, loadStyle, plantDir, saveState } from './lib';
+import {
+  PROVIDERS, ProviderId, REVIEW_PORT, isImageFile, isLocalHost, isLocalOrigin, isPlantId,
+  listMeta, listPlants, loadState, loadStyle, outDir, plantDir, saveState, speciesIds,
+} from './lib';
 import { generate } from './generate';
 
-const PORT = 7788;
+const PORT = REVIEW_PORT, HOST = '127.0.0.1';       // this computer only: the page can spend money on the services
+const MAX_BODY = 64 * 1024;
+const SCORE_KEYS = ['species', 'clean', 'splat'];
 let busy: string | null = null;      // plant being generated, so the page can show it
 
 function snapshot() {
@@ -99,32 +104,58 @@ createServer(async (req, res) => {
   const url = new URL(req.url ?? '/', 'http://x');
   const send = (code: number, body: string | Buffer, type = 'text/plain') => { res.writeHead(code, { 'Content-Type': type }); res.end(body); };
   try {
-    if (url.pathname === '/') return send(200, page(), 'text/html; charset=utf-8');
-    if (url.pathname === '/api/state' && req.method === 'GET') return send(200, JSON.stringify(snapshot()), 'application/json');
-    if (url.pathname.startsWith('/img/')) {
-      const [, , plant, file] = url.pathname.split('/');
-      const p = join(plantDir(plant), file);
-      return existsSync(p) && /\.png$/.test(file) ? send(200, readFileSync(p), 'image/png') : send(404, 'no');
+    // A page on another site, or a DNS name pointed at this computer, must not reach the API.
+    if (!isLocalHost(req.headers.host)) return send(403, 'forbidden host');
+    if (req.method === 'GET') {
+      if (url.pathname === '/') return send(200, page(), 'text/html; charset=utf-8');
+      if (url.pathname === '/api/state') return send(200, JSON.stringify(snapshot()), 'application/json');
+      if (url.pathname.startsWith('/img/')) {
+        const [, , plant, file, ...extra] = url.pathname.split('/');
+        if (extra.length || !isPlantId(plant) || !isImageFile(file)) return send(404, 'no');
+        const p = join(outDir, plant, file);
+        return existsSync(p) ? send(200, readFileSync(p), 'image/png') : send(404, 'no');
+      }
+      return send(404, 'not found');
     }
-    let body = ''; for await (const c of req) body += c;
-    const b = body ? JSON.parse(body) : {};
-    if (url.pathname === '/api/state' && req.method === 'POST') {
+    if (req.method !== 'POST') return send(405, 'method not allowed');
+    if (!isLocalOrigin(req.headers.origin)) return send(403, 'forbidden origin');
+    // JSON only: a cross-site form or a text/plain POST can't send this without a preflight, which is never answered.
+    if ((req.headers['content-type'] ?? '').split(';')[0].trim().toLowerCase() !== 'application/json') return send(415, 'expected application/json');
+    let body = '';
+    for await (const c of req) { body += c; if (body.length > MAX_BODY) return send(413, 'request too large'); }
+    let b: any;
+    try { b = JSON.parse(body); } catch { return send(400, 'bad JSON'); }
+    if (!b || typeof b !== 'object' || !isPlantId(b.plant) || !speciesIds().includes(b.plant)) return send(400, 'unknown plant');
+    if (url.pathname === '/api/state') {
       const s = loadState(b.plant);
-      if ('favorite' in b) s.favorite = s.favorite === b.favorite ? null : b.favorite;
-      if (b.score) { s.scores[b.score.file] ??= {}; (s.scores[b.score.file] as any)[b.score.key] = b.score.value; }
-      if (b.note) s.notes[b.note.file] = b.note.value;
+      if ('favorite' in b) {
+        if (b.favorite !== null && !isImageFile(b.favorite)) return send(400, 'bad favorite');
+        s.favorite = s.favorite === b.favorite ? null : b.favorite;
+      }
+      if (b.score) {
+        const { file, key, value } = b.score;
+        if (!isImageFile(file) || !SCORE_KEYS.includes(key) || !(value === null || (Number.isInteger(value) && value >= 1 && value <= 5))) return send(400, 'bad score');
+        s.scores[file] ??= {}; (s.scores[file] as any)[key] = value;
+      }
+      if (b.note) {
+        if (!isImageFile(b.note.file) || typeof b.note.value !== 'string' || b.note.value.length > 2000) return send(400, 'bad note');
+        s.notes[b.note.file] = b.note.value;
+      }
       saveState(b.plant, s);
       return send(200, 'ok');
     }
     if (url.pathname === '/api/generate') {
+      if (b.provider != null && b.provider !== '' && !PROVIDERS.includes(b.provider)) return send(400, 'unknown provider');
+      if (b.subject != null && (typeof b.subject !== 'string' || b.subject.length > 4000)) return send(400, 'bad subject');
       if (busy) return send(409, `already generating ${busy}`);
       const s = loadState(b.plant);
-      const ref = b.useRef && s.favorite ? join(plantDir(b.plant), s.favorite) : undefined;
+      // The favorite becomes a file sent to a paid service, so it must be one of the lab's own images.
+      const ref = b.useRef === true && isImageFile(s.favorite) ? join(plantDir(b.plant), s.favorite) : undefined;
       busy = b.plant;
-      generate({ plants: [b.plant], providerIds: b.provider ? [b.provider as ProviderId] : undefined, subjectOverride: b.subject, ref })
+      generate({ plants: [b.plant], providerIds: b.provider ? [b.provider as ProviderId] : undefined, subjectOverride: b.subject || undefined, ref })
         .catch((e) => console.error(e)).finally(() => { busy = null; });
       return send(200, 'started');
     }
     send(404, 'not found');
   } catch (e: any) { send(500, String(e.message ?? e)); }
-}).listen(PORT, () => console.log(`Render lab review: http://localhost:${PORT}`));
+}).listen(PORT, HOST, () => console.log(`Render lab review: http://${HOST}:${PORT}  (this computer only)`));

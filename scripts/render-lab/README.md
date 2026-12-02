@@ -15,7 +15,7 @@ description → regenerate. Nothing here is part of the app.
 
 ```
 npm run lab:generate -- reed_avocado          # 3 images (one per service), ~$0.30
-npm run lab:review                            # open http://localhost:7788
+npm run lab:review                            # open http://127.0.0.1:7788 (answers this computer only)
 ```
 
 In the review page, per plant: every run is a row with one image per service. Click **★** on the best one, score
