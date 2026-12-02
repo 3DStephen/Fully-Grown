@@ -47,6 +47,7 @@ A local, single-user web app for planning a home orchard/garden. The owner draws
 | 4b | Site model import (FBX / GLB) | **Built** (§13.2) |
 | 4c | Terrain model, one ground for everything, terrain shadows | **Built** (§13.3–13.4) |
 | 4d | Stairs, elevation microsite scoring, override zones, optimizer on terrain | DEFERRED (§13.5) |
+| 4e | Pictures of the garden: plant model library, picture studio, render lab (not yet run against real services) | **Partly built**: see `docs/genai-render-plan.md` |
 | 5 | Polish: warnings panel, view modes, harvest calendar, export presets UI | DEFERRED (§14) |
 
 ---
@@ -273,7 +274,7 @@ Import PNG/JPG (View tab or File menu). Big photos are shrunk to ≤ 4096 px Web
 
 ## 9. Rules engine (hard rules) — `src/lib/rules.ts`
 
-Evaluated on every change (full pass; fast at this scale). All distances are plan distances. Rules pass within **1 mm** of the requirement. Zones are merged into one outline (`zoneArea`; a single zone is used as drawn); edges shared by touching zones are not treated as edges.
+Evaluated on every change (full pass; fast at this scale). All distances are plan distances. Rules pass within **1.5 in** of the requirement (`ruleToleranceM` in `src/lib/config.ts`). Zones are merged into one outline (`zoneArea`; a single zone is used as drawn); edges shared by touching zones are not treated as edges.
 
 Let `r` = canopy radius, `gap(a,b) = max(gapOverride(a) ?? globalGap, gapOverride(b) ?? globalGap)`.
 
