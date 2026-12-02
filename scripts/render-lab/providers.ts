@@ -53,9 +53,12 @@ async function bfl(req: GenRequest, key: string): Promise<GenResult> {
   const sub = await postJson(`https://api.bfl.ai/v1/${endpoint}`, { 'x-key': key, accept: 'application/json' }, body);
   for (let i = 0; i < 240; i++) {
     await sleep(1000);
-    const poll = await (await fetch(sub.polling_url, { headers: { 'x-key': key, accept: 'application/json' } })).json();
+    const pr = await fetch(sub.polling_url, { headers: { 'x-key': key, accept: 'application/json' } });
+    if (!pr.ok) throw new Error(`BFL: polling failed, HTTP ${pr.status}: ${(await pr.text()).slice(0, 400)}`);
+    const poll = await pr.json();
     if (poll.status === 'Ready') {
       const img = await fetch(poll.result.sample);
+      if (!img.ok) throw new Error(`BFL: image download failed, HTTP ${img.status} (the link expires after 10 minutes)`);
       return { bytes: new Uint8Array(await img.arrayBuffer()), model: endpoint, seed };
     }
     if (poll.status === 'Error' || poll.status === 'Failed') throw new Error('BFL: ' + JSON.stringify(poll).slice(0, 400));

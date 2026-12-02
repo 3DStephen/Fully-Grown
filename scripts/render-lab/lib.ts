@@ -83,12 +83,9 @@ export function listPlants(): string[] { return existsSync(outDir) ? readdirSync
 
 /** Every service returns slightly different files; force one size and PNG so the splat step sees identical input. */
 export async function normalize(bytes: Uint8Array, style: Style): Promise<Uint8Array> {
-  try {
-    const sharp = (await import('sharp')).default;
-    return new Uint8Array(await sharp(bytes).resize(style.widthPx, style.heightPx, { fit: 'cover' }).png().toBuffer());
-  } catch (e) {
-    console.warn('sharp not installed (npm install); saving the image as the service returned it.');
-    return bytes;
-  }
+  // No fallback: a set of mixed sizes and formats would defeat the point of the lab.
+  const mod = await import('sharp').catch(() => null);
+  if (!mod) throw new Error('sharp is missing: run npm install (it gives every service the same size and format)');
+  return new Uint8Array(await mod.default(bytes).resize(style.widthPx, style.heightPx, { fit: 'cover' }).png().toBuffer());
 }
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
