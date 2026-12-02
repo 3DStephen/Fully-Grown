@@ -74,3 +74,13 @@ Since: 2026-11-12
 ### D-13 · The context bar has no exit animation
 Why: a fading bar kept catching clicks.
 Since: 2026-11-25
+
+### D-14 · Placements snap to a 2 in grid
+Code (`DEFAULTS.snapStepM`), SPEC, unit tests and the save migration all use 2 in; "3 in" in the old decision heading was a mislabel.
+Why: Stephen confirmed 2 in (Q5, 2026-12-02).
+Since: 2026-12-02
+
+### D-15 · A render-lab prompt may carry one size number, taken from the plan
+It exists so the image has the right proportions; the plan, never a model or prompt, decides how big a plant is. No size ranges.
+Why: Stephen chose to keep it (Q3, 2026-12-02).
+Since: 2026-12-02
