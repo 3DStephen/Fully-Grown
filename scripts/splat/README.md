@@ -8,7 +8,7 @@ lists them with their measurements. The 3D view draws these when **Layers → 3D
 After downloading a `.ply` from TripoSplat (see `scripts/splat-test/README.md`):
 
 ```
-npm run splat:add -- "D:\Vibe Coding\SplatTest\reed.ply" --species reed_avocado
+npm run splat:add -- "path\to\reed.ply" --species reed_avocado
 ```
 
 What it does: drops junk blobs (nearly invisible, far larger than the plant, floating away from it), works out which

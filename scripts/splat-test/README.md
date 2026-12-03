@@ -31,10 +31,10 @@ grass, no people, no pots, no buildings, no text. Sharp focus everywhere, true-t
 Needs: an NVIDIA GPU (yours has 16 GB; the model is reported to need about 8–10 GB), git, Python 3.10+, about 8 GB of disk.
 
 ```
-powershell -ExecutionPolicy Bypass -File "D:\Vibe Coding\FullyGrown\scripts\splat-test\setup-triposplat.ps1"
+powershell -ExecutionPolicy Bypass -File scripts\splat-test\setup-triposplat.ps1
 ```
 
-It installs into `D:\Vibe Coding\SplatTest` and prints an address like `http://127.0.0.1:7860`. Open it in your browser. Run the same command later to start it again.
+It installs into the folder named by `$InstallDir` at the top of the script and prints an address like `http://127.0.0.1:7860`. Open it in your browser. Run the same command later to start it again.
 
 ## 3. Make the splat
 
