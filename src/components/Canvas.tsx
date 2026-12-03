@@ -1,4 +1,5 @@
 // Copyright 2026 Stephen Phillips. Licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE).
+import { snapToGrid } from '../lib/snap';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Anchor, AnyObject, Id, PenPath, Plant, Project, ShapeObject, Vec2 } from '../types';
 import { useDisplayProject, useStore, type Tool } from '../store';
@@ -156,7 +157,7 @@ export function Canvas() {
 
   const step = settings.snapStepM ?? DEFAULTS.snapStepM;
   /** Round a placement to the snap grid (2 in by default) when grid snapping is on. */
-  const snapGrid = (w: Vec2): Vec2 => (settings.snapToGrid && step > 0 ? { x: Math.round(w.x / step) * step, y: Math.round(w.y / step) * step } : w);
+  const snapGrid = (w: Vec2): Vec2 => snapToGrid(w, step, settings.snapToGrid);
   const snapPoint = (w: Vec2, opts?: { constrainFrom?: Vec2 | null; skip?: { id: Id; index: number } }): Vec2 => {
     if (opts?.constrainFrom) {
       const o = opts.constrainFrom, d = dist(o, w);
@@ -519,7 +520,7 @@ export function Canvas() {
       if (PEN_TOOLS.includes(tool) || tool === 'datum' || tool === 'measure' || s.bgAlign?.stage === 'plan') {
         const last = draft[draft.length - 1];
         setCursor(snapPoint(w, { constrainFrom: e.shiftKey && last && PEN_TOOLS.includes(tool) ? last.p : null }));
-      } else if (s.ghostSpecies) setCursor(w);
+      } else if (s.ghostSpecies) setCursor(snapGrid(w)); // the ghost sits where the tree will land, so its red/ok state is the real one
       return;
     }
     switch (d.type) {
