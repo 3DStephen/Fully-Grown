@@ -704,7 +704,7 @@ export function Canvas() {
     if (!s.ghostSpecies) return;
     const move = (e: PointerEvent) => {
       const el = document.elementFromPoint(e.clientX, e.clientY);
-      setCursor(el && svgRef.current!.contains(el) ? toWorld(e) : null);
+      setCursor(el && svgRef.current!.contains(el) ? snapGrid(toWorld(e)) : null); // judged where it will land
     };
     const up = (e: PointerEvent) => {
       const el = document.elementFromPoint(e.clientX, e.clientY);

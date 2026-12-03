@@ -1,17 +1,17 @@
 # T18: grid snap and the 1.5 in rule tolerance
 
-Outcome: one cause found and fixed (the placement ghost); the other snap paths reviewed and found safe. Nothing could be tested in a real browser drag, so the on-screen result is not verified.
+Outcome: one cause found and fixed (the placement ghost); the other snap paths reviewed and found safe. A Playwright test drives the real ghost (headless Chromium) and fails without the fix.
 
 ## Cause
 
 Rules pass when a distance is short by up to 1.5 in (`ruleToleranceM`). The grid is 2 in, so snapping moves a point by up to 1.41 in. When you drag a new tree from the plant list, the ghost followed the raw cursor (`Canvas.tsx`, `setCursor(w)`) and its red/ok state was judged there, but the drop landed on `snapGrid(w)`. A ghost that passed only on the tolerance could therefore become a red tree after the drop.
 
-Reproduced in `tests/snap.test.ts` ("a spot that passes only on the tolerance can fail after snapping"): the test finds a spot beside a building that passes at the cursor and fails once snapped. It documents the situation; the fix itself (ghost sits on the snapped spot) is in `Canvas.tsx` and has no unit test because it is a component.
+Unit test `tests/snap.test.ts` shows the situation exists; the e2e test `the new-tree ghost sits on the 2 in grid` is the one that fails before the fix and passes after. The unit test, `tests/snap.test.ts`, ("a spot that passes only on the tolerance can fail after snapping"): the test finds a spot beside a building that passes at the cursor and fails once snapped. 
 
 ## Fix
 
 - `src/lib/snap.ts`: `snapToGrid(point, step, on)`, the one grid-rounding function.
-- `Canvas.tsx`: `snapGrid` uses it, and the ghost's cursor is now `snapGrid(w)`, so what you see is where the tree lands and the verdict shown is the real one.
+- `Canvas.tsx`: `snapGrid` uses it, and the ghost's cursor is now snapped in both places that set it (the plan's pointer-move and the window-level move listener used while dragging from the tray; the first fix missed the second, which a review caught), so what you see is where the tree lands and the verdict shown is the real one.
 
 ## Every rounding spot reviewed
 
@@ -31,7 +31,8 @@ Reproduced in `tests/snap.test.ts` ("a spot that passes only on the tolerance ca
 
 ## Not verified
 
-- No real browser drag: the Playwright suite doesn't cover the ghost colour, and I added no e2e test for it.
+- The e2e test checks the ghost's position is on the grid, not its red colour. The colour comes from the same position, so it follows.
+- Touch input was not tried; it uses the same listeners.
 - I did not see Stephen's project file, so his own snap errors may have another cause. If errors remain, ask him for a project file without location data.
 
 ## Follow-ups

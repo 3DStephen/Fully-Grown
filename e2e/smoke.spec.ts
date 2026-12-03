@@ -681,3 +681,22 @@ test('select then move, the same in Plan and 3D: whole objects and their points'
   await page.getByTestId('undo').click();
   expect((await state(page)).structures[0].path.anchors[0].p).toEqual(moved);
 });
+
+test('the new-tree ghost sits on the 2 in grid, where the tree will land', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => (window as any).__store.setState({ view: { cx: 12, cy: 9, scale: 14, rot: 0 } }));
+  await drawRect(page, 'zone', 0, 0, 70, 50);
+  await page.getByTestId('plants-open').click();
+  await page.waitForTimeout(250);
+  const card = (await page.getByTestId('palette-santa_teresa_lemon').boundingBox())!;
+  await page.mouse.move(card.x + 20, card.y + 15);
+  await page.mouse.down();
+  const p = await at(page, 15.13, 12.41); // off the grid on purpose
+  await page.mouse.move(p.x - 30, p.y - 30, { steps: 4 });
+  await page.mouse.move(p.x, p.y, { steps: 4 });
+  const step = 0.3048 / 6;
+  const pos = await page.evaluate(() => { const c = document.querySelector('[data-kind="plant"]:not([data-id]) circle')!; return { x: +c.getAttribute('cx')!, y: +c.getAttribute('cy')! }; });
+  expect(Math.abs(pos.x / step - Math.round(pos.x / step))).toBeLessThan(1e-6);
+  expect(Math.abs(pos.y / step - Math.round(pos.y / step))).toBeLessThan(1e-6);
+  await page.mouse.up();
+});
