@@ -6,16 +6,16 @@ own graphics card. Nothing leaves the computer and nothing costs money.
 ## Set up (once)
 
 ```
-powershell -ExecutionPolicy Bypass -File "D:\Vibe Coding\FullyGrown\scripts\comfyui\setup-comfyui.ps1"
+powershell -ExecutionPolicy Bypass -File scripts\comfyui\setup-comfyui.ps1
 ```
 
-It installs ComfyUI to `D:\Vibe Coding\ComfyUI`, downloads two starter models (about 9.5 GB) and starts ComfyUI. No
+It installs ComfyUI to the folder named by `$InstallDir` at the top of the script, downloads two starter models (about 9.5 GB) and starts ComfyUI. No
 Hugging Face account is needed for these two. The script has not been run on Windows yet; if a step fails, paste the
 message.
 
 ## Every time
 
-1. Start ComfyUI: `D:\Vibe Coding\ComfyUI\ComfyUI_windows_portable\run_nvidia_gpu.bat`. Leave its window open.
+1. Start ComfyUI: `run_nvidia_gpu.bat` in the `ComfyUI_windows_portable` folder inside that install folder. Leave its window open.
 2. Start the app with `npm run dev` as usual (restart it once after this update: the dev server now forwards
    `/comfy` to ComfyUI on port 8188).
 3. 3D view → Create a Picture → the studio opens → Run the AI pass.
