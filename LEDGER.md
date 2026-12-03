@@ -9,6 +9,7 @@ What happened, newest first, one line per finished task. This is history, not ru
 
 ---
 
+- 2026-12-03 | designer | T16: Design pass for the first-run sample garden | done | claude/T16 | Design note `designs/T16-first-run-sample-garden.md` recommends opening the sample on first run with a banner and a Project menu item. Open: Q9-Q11 (auto-open, autosave of sample edits, which sample). T17 must make `useAutosave` return a 'checked' flag so the sample can't hide the restore prompt. Learned: an async startup check and a new startup action race unless their order is stated.
 - 2026-12-02 | engineer | T13: Render lab follow-ups from the T8 and T9 reviews | done | claude/T13 | All 8 items: sharp is checked before any paid call, /api/generate answers 400 with the reason when no chosen service has a key, unknown --provider is refused, and the review handler is tested for 400/403/405/413/415 with stubbed services. Not verified: review page in a browser. Learned: a review agent switching branches in a shared working tree silently moves the author's checkout.
 - 2026-12-02 | engineer | T10: Acceptance lines for phases 4a-4c in SPEC §15 | done | claude/T10 | Four lines, each naming its test or marked manual. No test drags a tree on a slope in 3D (flat only).
 - 2026-12-02 | engineer | T7: Fix stale facts in the project docs | done | claude/T7 | Test counts, "in git", 1.5 in rule tolerance (SPEC §9 too), phase 4e row, e2e wording. CLAUDE.md still has other stale bits (v2.4 label, open-questions list).
